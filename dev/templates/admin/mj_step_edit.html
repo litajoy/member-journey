@@ -4,11 +4,11 @@
 	<xf:title>{{ phrase('mj_edit_step') }}: {$step.title}</xf:title>
 </xf:if>
 
-<xf:pageaction if="$step.isUpdate()">
-	<xf:button href="{{ link('member-journey/delete', $step) }}" icon="delete" overlay="true" />
+<xf:pageaction>
+	<button type="submit" form="mj-step-form" class="button button--primary button--icon button--icon--save"><span class="button-text">{{ phrase('save') }}</span></button>
 </xf:pageaction>
 
-<xf:form action="{{ link('member-journey/save', $step) }}" ajax="true" class="block">
+<xf:form action="{{ link('member-journey/save', $step) }}" ajax="true" class="block" id="mj-step-form">
 	<div class="block-container">
 		<div class="block-body">
 			<xf:selectrow name="list_id" value="{$step.list_id}" label="{{ phrase('mj_list') }}">
@@ -54,6 +54,10 @@
 				<xf:option name="active" selected="$step.active" label="{{ phrase('enabled') }}" />
 			</xf:checkboxrow>
 		</div>
-		<xf:submitrow sticky="true" icon="save" />
+		<xf:if is="$step.isUpdate()">
+			<div class="block-footer">
+				<xf:button href="{{ link('member-journey/delete', $step) }}" icon="delete" overlay="true" />
+			</div>
+		</xf:if>
 	</div>
 </xf:form>

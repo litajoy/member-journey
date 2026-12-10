@@ -179,7 +179,14 @@ class Setup extends AbstractSetup
 
 	// ################################ UPGRADE ################################
 
-	// Future upgrade steps go here as upgradeVERSIONIDStepN(), e.g. upgrade1000170Step1().
+	// Future upgrade steps go here as upgradeVERSIONIDStepN().
+
+	public function upgrade1000270Step1()
+	{
+		// "Find members" now opens the latest posts, where the members who are active right now are.
+		$this->db()->update('xf_mj_step', ['button_url' => 'whats-new/posts'],
+			'criterion = ? AND button_url = ?', ['follow', 'members']);
+	}
 
 	// ############################### UNINSTALL ###############################
 
