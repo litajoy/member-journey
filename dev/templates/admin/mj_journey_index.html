@@ -9,9 +9,10 @@
 
 <div class="blockMessage blockMessage--small">{{ phrase('mj_admin_intro') }}</div>
 
-<xf:foreach loop="$lists" key="$listId" value="$list">
-	<xf:set var="$listSteps" value="{$steps.{$listId}}" />
-	<xf:set var="$listStats" value="{$stats.{$listId}}" />
+<xf:foreach loop="$blocks" value="$block">
+	<xf:set var="$list" value="{$block.list}" />
+	<xf:set var="$listId" value="{$block.list.list_id}" />
+	<xf:set var="$listSteps" value="{$block.steps}" />
 	<xf:form action="{{ link('member-journey/toggle') }}" class="block" ajax="true" id="list-{$listId}">
 		<div class="block-container">
 			<h2 class="block-header">
@@ -21,13 +22,9 @@
 						&middot;
 						<xf:if is="$list.active">{{ phrase('enabled') }}<xf:else />{{ phrase('disabled') }}</xf:if>
 						&middot;
-						{{ phrase('mj_x_started_y_completed', {
-							'started': number($listStats.started ?: 0),
-							'completed': number($listStats.completed ?: 0)
-						}) }}
-						<xf:set var="$awardId" value="{$list.award_id}" />
-						<xf:if is="$awardId && $awards.{$awardId}">
-							&middot; {{ phrase('mj_award_x', {'award': $awards.{$awardId}}) }}
+						{$block.stats}
+						<xf:if is="$block.award">
+							&middot; {$block.award}
 						</xf:if>
 					</span>
 			</h2>

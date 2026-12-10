@@ -1,108 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="admin_navigation.memberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Member journey]]></phrase>
-  <phrase title="admin_permission.memberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Manage member journey]]></phrase>
-  <phrase title="alert_opt_out.mj_journey_complete" version_id="1000070" version_string="1.0.0"><![CDATA[Finishes a journey checklist]]></phrase>
-  <phrase title="mj_add_step" version_id="1000070" version_string="1.0.0"><![CDATA[Add step]]></phrase>
-  <phrase title="mj_admin_intro" version_id="1000070" version_string="1.0.0"><![CDATA[The <b>new member list</b> starts for members who sign up. The <b>welcome back list</b> starts for members who return after being away. Steps tick themselves off from real activity. On the welcome back list, counted steps only count activity since the member came back.]]></phrase>
-  <phrase title="mj_alert_completed_x" version_id="1000070" version_string="1.0.0"><![CDATA[You finished {title} and earned {xp} XP. Well done!]]></phrase>
-  <phrase title="mj_alert_completed_x_with_award_y" version_id="1000070" version_string="1.0.0"><![CDATA[You finished {title} and earned the award "{award}". Well done!]]></phrase>
-  <phrase title="mj_all_x" version_id="1000070" version_string="1.0.0"><![CDATA[All ({count})]]></phrase>
-  <phrase title="mj_award_on_completion" version_id="1000070" version_string="1.0.0"><![CDATA[Award on completion]]></phrase>
-  <phrase title="mj_award_on_completion_explain" version_id="1000070" version_string="1.0.0"><![CDATA[A Member Awards award given when every step is done (not skipped). It is not given again while the member still holds it.]]></phrase>
-  <phrase title="mj_award_x" version_id="1000070" version_string="1.0.0"><![CDATA[Award: {award}]]></phrase>
-  <phrase title="mj_awards_addon_not_active" version_id="1000070" version_string="1.0.0"><![CDATA[Install and enable the Member Awards add-on to give an award when a member finishes.]]></phrase>
-  <phrase title="mj_button_link" version_id="1000070" version_string="1.0.0"><![CDATA[Button link]]></phrase>
-  <phrase title="mj_button_link_explain" version_id="1000070" version_string="1.0.0"><![CDATA[A forum route such as <code>account/avatar</code>, <code>forums/create-thread</code>, <code>whats-new/posts</code> or <code>members</code>, a path starting with /, or a full URL.]]></phrase>
-  <phrase title="mj_button_text" version_id="1000070" version_string="1.0.0"><![CDATA[Button text]]></phrase>
-  <phrase title="mj_button_text_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Optional action button, for example "Start a thread". Leave empty for no button.]]></phrase>
-  <phrase title="mj_completes_when" version_id="1000070" version_string="1.0.0"><![CDATA[Completes when]]></phrase>
-  <phrase title="mj_continue" version_id="1000070" version_string="1.0.0"><![CDATA[Continue]]></phrase>
-  <phrase title="mj_criterion_about" version_id="1000070" version_string="1.0.0"><![CDATA[Has filled in their profile]]></phrase>
-  <phrase title="mj_criterion_about_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Location, website, about you, or any custom profile field.]]></phrase>
-  <phrase title="mj_criterion_avatar" version_id="1000070" version_string="1.0.0"><![CDATA[Has an avatar]]></phrase>
-  <phrase title="mj_criterion_avatar_explain" version_id="1000070" version_string="1.0.0"><![CDATA[An uploaded avatar or Gravatar.]]></phrase>
-  <phrase title="mj_criterion_click" version_id="1000070" version_string="1.0.0"><![CDATA[The member follows the button]]></phrase>
-  <phrase title="mj_criterion_click_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Done when the member clicks the step's button, for example to read the rules or see what's new.]]></phrase>
-  <phrase title="mj_criterion_follow" version_id="1000070" version_string="1.0.0"><![CDATA[Followed members]]></phrase>
-  <phrase title="mj_criterion_follow_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Members the member follows.]]></phrase>
-  <phrase title="mj_criterion_join" version_id="1000070" version_string="1.0.0"><![CDATA[Right away]]></phrase>
-  <phrase title="mj_criterion_join_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Done as soon as the list starts. A friendly first tick.]]></phrase>
-  <phrase title="mj_criterion_profile_posts" version_id="1000070" version_string="1.0.0"><![CDATA[Wrote profile posts]]></phrase>
-  <phrase title="mj_criterion_profile_posts_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Visible posts the member wrote on member profiles.]]></phrase>
-  <phrase title="mj_criterion_reactions_given" version_id="1000070" version_string="1.0.0"><![CDATA[Reacted to posts]]></phrase>
-  <phrase title="mj_criterion_reactions_given_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Reactions the member gave to any content.]]></phrase>
-  <phrase title="mj_criterion_reactions_received" version_id="1000070" version_string="1.0.0"><![CDATA[Received reactions]]></phrase>
-  <phrase title="mj_criterion_reactions_received_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Reactions other members gave to the member's content.]]></phrase>
-  <phrase title="mj_criterion_replies" version_id="1000070" version_string="1.0.0"><![CDATA[Replied in threads]]></phrase>
-  <phrase title="mj_criterion_replies_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Replies in different threads, so several replies in one thread count once.]]></phrase>
-  <phrase title="mj_criterion_signature" version_id="1000070" version_string="1.0.0"><![CDATA[Has a signature]]></phrase>
-  <phrase title="mj_criterion_signature_explain" version_id="1000070" version_string="1.0.0"><![CDATA[A signature shown under the member's posts.]]></phrase>
-  <phrase title="mj_criterion_threads" version_id="1000070" version_string="1.0.0"><![CDATA[Started threads]]></phrase>
-  <phrase title="mj_criterion_threads_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Visible threads started by the member.]]></phrase>
-  <phrase title="mj_days" version_id="1000070" version_string="1.0.0"><![CDATA[days]]></phrase>
-  <phrase title="mj_done" version_id="1000070" version_string="1.0.0"><![CDATA[Done]]></phrase>
-  <phrase title="mj_done_x" version_id="1000070" version_string="1.0.0"><![CDATA[Done ({count})]]></phrase>
-  <phrase title="mj_edit_step" version_id="1000070" version_string="1.0.0"><![CDATA[Edit step]]></phrase>
-  <phrase title="mj_hide_list_confirm" version_id="1000070" version_string="1.0.0"><![CDATA[Hide "{title}"? It will stop showing in the navigation and the sidebar. You can still finish the steps, but the list will not come back.]]></phrase>
-  <phrase title="mj_hide_this_list" version_id="1000070" version_string="1.0.0"><![CDATA[Hide this list]]></phrase>
-  <phrase title="mj_how_many" version_id="1000070" version_string="1.0.0"><![CDATA[How many]]></phrase>
-  <phrase title="mj_how_many_explain" version_id="1000070" version_string="1.0.0"><![CDATA[For steps that count something (threads, replies, reactions, follows, profile posts). Ignored by the others.]]></phrase>
-  <phrase title="mj_icon" version_id="1000070" version_string="1.0.0"><![CDATA[Icon]]></phrase>
-  <phrase title="mj_icon_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Font Awesome icon shown before the step is done, such as <code>fa-comments</code>. Leave empty for the default icon of the step type.]]></phrase>
-  <phrase title="mj_inactive_days" version_id="1000070" version_string="1.0.0"><![CDATA[Away for at least]]></phrase>
-  <phrase title="mj_inactive_days_explain" version_id="1000070" version_string="1.0.0"><![CDATA[A member who comes back after this many days without visiting gets the welcome back list.]]></phrase>
-  <phrase title="mj_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Member journey]]></phrase>
-  <phrase title="mj_journey_started_for_x" version_id="1000070" version_string="1.0.0"><![CDATA[The journey was started for {name}.]]></phrase>
-  <phrase title="mj_journeys" version_id="1000070" version_string="1.0.0"><![CDATA[Member journeys]]></phrase>
-  <phrase title="mj_list" version_id="1000070" version_string="1.0.0"><![CDATA[List]]></phrase>
-  <phrase title="mj_list_hidden" version_id="1000070" version_string="1.0.0"><![CDATA[The list is hidden.]]></phrase>
-  <phrase title="mj_list_is_active" version_id="1000070" version_string="1.0.0"><![CDATA[List is enabled]]></phrase>
-  <phrase title="mj_list_is_active_explain" version_id="1000070" version_string="1.0.0"><![CDATA[When off, no new journeys start on this list and open ones are hidden.]]></phrase>
-  <phrase title="mj_list_settings" version_id="1000070" version_string="1.0.0"><![CDATA[List settings]]></phrase>
-  <phrase title="mj_list_title_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Shown as the page title and in the navigation.]]></phrase>
-  <phrase title="mj_member_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Member journey]]></phrase>
-  <phrase title="mj_members_can_skip" version_id="1000070" version_string="1.0.0"><![CDATA[Members can skip this step]]></phrase>
-  <phrase title="mj_members_can_skip_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Skipped steps count as finished for the list, but the completion award is only given when nothing was skipped.]]></phrase>
-  <phrase title="mj_new_member_list" version_id="1000070" version_string="1.0.0"><![CDATA[New member list]]></phrase>
-  <phrase title="mj_next_up" version_id="1000070" version_string="1.0.0"><![CDATA[Next up]]></phrase>
-  <phrase title="mj_no_award" version_id="1000070" version_string="1.0.0"><![CDATA[(None)]]></phrase>
-  <phrase title="mj_no_journey_right_now" version_id="1000070" version_string="1.0.0"><![CDATA[There is no checklist for you right now. New members get one when they join, and members who come back after a long break get a welcome back list.]]></phrase>
-  <phrase title="mj_no_steps_done_yet" version_id="1000070" version_string="1.0.0"><![CDATA[No steps done yet.]]></phrase>
-  <phrase title="mj_no_steps_yet" version_id="1000070" version_string="1.0.0"><![CDATA[No steps have been added to this list yet.]]></phrase>
-  <phrase title="mj_nothing_left_to_do" version_id="1000070" version_string="1.0.0"><![CDATA[Nothing left to do. Well done!]]></phrase>
-  <phrase title="mj_offer_days" version_id="1000070" version_string="1.0.0"><![CDATA[Keep the list open for]]></phrase>
-  <phrase title="mj_offer_days_new_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Members who joined within this many days get the list, and it stays open this many days after it starts. 0 gives it to every member who has not had it yet and keeps it open until finished.]]></phrase>
-  <phrase title="mj_offer_days_return_explain" version_id="1000070" version_string="1.0.0"><![CDATA[How many days the list stays open after the member returns. 0 keeps it open until finished.]]></phrase>
-  <phrase title="mj_please_choose_how_step_completes" version_id="1000070" version_string="1.0.0"><![CDATA[Please choose how this step completes.]]></phrase>
-  <phrase title="mj_please_enter_valid_icon" version_id="1000070" version_string="1.0.0"><![CDATA[Please enter a valid Font Awesome icon name, such as fa-comments.]]></phrase>
-  <phrase title="mj_plus_x_xp" version_id="1000070" version_string="1.0.0"><![CDATA[+{xp} XP]]></phrase>
-  <phrase title="mj_requested_list_not_found" version_id="1000070" version_string="1.0.0"><![CDATA[The requested list could not be found.]]></phrase>
-  <phrase title="mj_requested_step_not_found" version_id="1000070" version_string="1.0.0"><![CDATA[The requested step could not be found.]]></phrase>
-  <phrase title="mj_skip" version_id="1000070" version_string="1.0.0"><![CDATA[Skip]]></phrase>
-  <phrase title="mj_skipped" version_id="1000070" version_string="1.0.0"><![CDATA[Skipped]]></phrase>
-  <phrase title="mj_start" version_id="1000070" version_string="1.0.0"><![CDATA[Start]]></phrase>
-  <phrase title="mj_start_for_member" version_id="1000070" version_string="1.0.0"><![CDATA[Start for a member]]></phrase>
-  <phrase title="mj_start_for_member_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Starts the list fresh for this member, for example to try it on your own account. Any open journey on the same list is closed.]]></phrase>
-  <phrase title="mj_started_x" version_id="1000070" version_string="1.0.0"><![CDATA[Started {date}]]></phrase>
-  <phrase title="mj_step_description_explain" version_id="1000070" version_string="1.0.0"><![CDATA[A sentence or two telling the member what to do and why.]]></phrase>
-  <phrase title="mj_this_list_is_closed" version_id="1000070" version_string="1.0.0"><![CDATA[This list is closed. Steps you finish now are not counted.]]></phrase>
-  <phrase title="mj_to_do_x" version_id="1000070" version_string="1.0.0"><![CDATA[To do ({count})]]></phrase>
-  <phrase title="mj_undo_skip" version_id="1000070" version_string="1.0.0"><![CDATA[Undo skip]]></phrase>
-  <phrase title="mj_viewing_their_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Viewing their journey]]></phrase>
-  <phrase title="mj_welcome_back_list" version_id="1000070" version_string="1.0.0"><![CDATA[Welcome back list]]></phrase>
-  <phrase title="mj_x_of_y_steps_completed" version_id="1000070" version_string="1.0.0"><![CDATA[{done} of {total} steps completed]]></phrase>
-  <phrase title="mj_x_started_y_completed" version_id="1000070" version_string="1.0.0"><![CDATA[{started} started, {completed} finished]]></phrase>
-  <phrase title="mj_x_steps_to_go" version_id="1000070" version_string="1.0.0"><![CDATA[{count} steps to go]]></phrase>
-  <phrase title="mj_x_xp" version_id="1000070" version_string="1.0.0"><![CDATA[{xp} XP]]></phrase>
-  <phrase title="mj_xp" version_id="1000070" version_string="1.0.0"><![CDATA[XP]]></phrase>
-  <phrase title="mj_xp_earned_x_of_y" version_id="1000070" version_string="1.0.0"><![CDATA[XP earned: {xp} of {total}]]></phrase>
-  <phrase title="mj_xp_explain" version_id="1000070" version_string="1.0.0"><![CDATA[Points shown on the step. They add up as the member completes steps.]]></phrase>
-  <phrase title="mj_you_finished_this_list_with_x_xp" version_id="1000070" version_string="1.0.0"><![CDATA[You finished this list and earned {xp} XP. Thank you for being part of the community!]]></phrase>
-  <phrase title="mj_your_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Your journey]]></phrase>
-  <phrase title="nav.mjJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Your journey]]></phrase>
-  <phrase title="permission.memberJourney_view" version_id="1000070" version_string="1.0.0"><![CDATA[Use the journey checklist]]></phrase>
-  <phrase title="permission_interface.memberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Member journey permissions]]></phrase>
-  <phrase title="widget_def.mj_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Member journey progress]]></phrase>
-  <phrase title="widget_def_desc.mj_journey" version_id="1000070" version_string="1.0.0"><![CDATA[Shows a member their journey checklist progress and next step while a list is open for them.]]></phrase>
+  <phrase title="admin_navigation.memberJourney" version_id="1000170" version_string="1.0.1"><![CDATA[Member journey]]></phrase>
+  <phrase title="admin_permission.memberJourney" version_id="1000170" version_string="1.0.1"><![CDATA[Manage member journey]]></phrase>
+  <phrase title="alert_opt_out.mj_journey_complete" version_id="1000170" version_string="1.0.1"><![CDATA[Finishes a journey checklist]]></phrase>
+  <phrase title="mj_add_step" version_id="1000170" version_string="1.0.1"><![CDATA[Add step]]></phrase>
+  <phrase title="mj_admin_intro" version_id="1000170" version_string="1.0.1"><![CDATA[The <b>new member list</b> starts for members who sign up. The <b>welcome back list</b> starts for members who return after being away. Steps tick themselves off from real activity. On the welcome back list, counted steps only count activity since the member came back.]]></phrase>
+  <phrase title="mj_alert_completed_x" version_id="1000170" version_string="1.0.1"><![CDATA[You finished {title} and earned {xp} XP. Well done!]]></phrase>
+  <phrase title="mj_alert_completed_x_with_award_y" version_id="1000170" version_string="1.0.1"><![CDATA[You finished {title} and earned the award "{award}". Well done!]]></phrase>
+  <phrase title="mj_all_x" version_id="1000170" version_string="1.0.1"><![CDATA[All ({count})]]></phrase>
+  <phrase title="mj_award_on_completion" version_id="1000170" version_string="1.0.1"><![CDATA[Award on completion]]></phrase>
+  <phrase title="mj_award_on_completion_explain" version_id="1000170" version_string="1.0.1"><![CDATA[A Member Awards award given when every step is done (not skipped). It is not given again while the member still holds it.]]></phrase>
+  <phrase title="mj_award_x" version_id="1000170" version_string="1.0.1"><![CDATA[Award: {award}]]></phrase>
+  <phrase title="mj_awards_addon_not_active" version_id="1000170" version_string="1.0.1"><![CDATA[Install and enable the Member Awards add-on to give an award when a member finishes.]]></phrase>
+  <phrase title="mj_button_link" version_id="1000170" version_string="1.0.1"><![CDATA[Button link]]></phrase>
+  <phrase title="mj_button_link_explain" version_id="1000170" version_string="1.0.1"><![CDATA[A forum route such as <code>account/avatar</code>, <code>forums/create-thread</code>, <code>whats-new/posts</code> or <code>members</code>, a path starting with /, or a full URL.]]></phrase>
+  <phrase title="mj_button_text" version_id="1000170" version_string="1.0.1"><![CDATA[Button text]]></phrase>
+  <phrase title="mj_button_text_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Optional action button, for example "Start a thread". Leave empty for no button.]]></phrase>
+  <phrase title="mj_completes_when" version_id="1000170" version_string="1.0.1"><![CDATA[Completes when]]></phrase>
+  <phrase title="mj_continue" version_id="1000170" version_string="1.0.1"><![CDATA[Continue]]></phrase>
+  <phrase title="mj_criterion_about" version_id="1000170" version_string="1.0.1"><![CDATA[Has filled in their profile]]></phrase>
+  <phrase title="mj_criterion_about_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Location, website, about you, or any custom profile field.]]></phrase>
+  <phrase title="mj_criterion_avatar" version_id="1000170" version_string="1.0.1"><![CDATA[Has an avatar]]></phrase>
+  <phrase title="mj_criterion_avatar_explain" version_id="1000170" version_string="1.0.1"><![CDATA[An uploaded avatar or Gravatar.]]></phrase>
+  <phrase title="mj_criterion_click" version_id="1000170" version_string="1.0.1"><![CDATA[The member follows the button]]></phrase>
+  <phrase title="mj_criterion_click_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Done when the member clicks the step's button, for example to read the rules or see what's new.]]></phrase>
+  <phrase title="mj_criterion_follow" version_id="1000170" version_string="1.0.1"><![CDATA[Followed members]]></phrase>
+  <phrase title="mj_criterion_follow_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Members the member follows.]]></phrase>
+  <phrase title="mj_criterion_join" version_id="1000170" version_string="1.0.1"><![CDATA[Right away]]></phrase>
+  <phrase title="mj_criterion_join_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Done as soon as the list starts. A friendly first tick.]]></phrase>
+  <phrase title="mj_criterion_profile_posts" version_id="1000170" version_string="1.0.1"><![CDATA[Wrote profile posts]]></phrase>
+  <phrase title="mj_criterion_profile_posts_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Visible posts the member wrote on member profiles.]]></phrase>
+  <phrase title="mj_criterion_reactions_given" version_id="1000170" version_string="1.0.1"><![CDATA[Reacted to posts]]></phrase>
+  <phrase title="mj_criterion_reactions_given_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Reactions the member gave to any content.]]></phrase>
+  <phrase title="mj_criterion_reactions_received" version_id="1000170" version_string="1.0.1"><![CDATA[Received reactions]]></phrase>
+  <phrase title="mj_criterion_reactions_received_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Reactions other members gave to the member's content.]]></phrase>
+  <phrase title="mj_criterion_replies" version_id="1000170" version_string="1.0.1"><![CDATA[Replied in threads]]></phrase>
+  <phrase title="mj_criterion_replies_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Replies in different threads, so several replies in one thread count once.]]></phrase>
+  <phrase title="mj_criterion_signature" version_id="1000170" version_string="1.0.1"><![CDATA[Has a signature]]></phrase>
+  <phrase title="mj_criterion_signature_explain" version_id="1000170" version_string="1.0.1"><![CDATA[A signature shown under the member's posts.]]></phrase>
+  <phrase title="mj_criterion_threads" version_id="1000170" version_string="1.0.1"><![CDATA[Started threads]]></phrase>
+  <phrase title="mj_criterion_threads_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Visible threads started by the member.]]></phrase>
+  <phrase title="mj_days" version_id="1000170" version_string="1.0.1"><![CDATA[days]]></phrase>
+  <phrase title="mj_done" version_id="1000170" version_string="1.0.1"><![CDATA[Done]]></phrase>
+  <phrase title="mj_done_x" version_id="1000170" version_string="1.0.1"><![CDATA[Done ({count})]]></phrase>
+  <phrase title="mj_edit_step" version_id="1000170" version_string="1.0.1"><![CDATA[Edit step]]></phrase>
+  <phrase title="mj_hide_list_confirm" version_id="1000170" version_string="1.0.1"><![CDATA[Hide "{title}"? It will stop showing in the navigation and the sidebar. You can still finish the steps, but the list will not come back.]]></phrase>
+  <phrase title="mj_hide_this_list" version_id="1000170" version_string="1.0.1"><![CDATA[Hide this list]]></phrase>
+  <phrase title="mj_how_many" version_id="1000170" version_string="1.0.1"><![CDATA[How many]]></phrase>
+  <phrase title="mj_how_many_explain" version_id="1000170" version_string="1.0.1"><![CDATA[For steps that count something (threads, replies, reactions, follows, profile posts). Ignored by the others.]]></phrase>
+  <phrase title="mj_icon" version_id="1000170" version_string="1.0.1"><![CDATA[Icon]]></phrase>
+  <phrase title="mj_icon_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Font Awesome icon shown before the step is done, such as <code>fa-comments</code>. Leave empty for the default icon of the step type.]]></phrase>
+  <phrase title="mj_inactive_days" version_id="1000170" version_string="1.0.1"><![CDATA[Away for at least]]></phrase>
+  <phrase title="mj_inactive_days_explain" version_id="1000170" version_string="1.0.1"><![CDATA[A member who comes back after this many days without visiting gets the welcome back list.]]></phrase>
+  <phrase title="mj_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Member journey]]></phrase>
+  <phrase title="mj_journey_started_for_x" version_id="1000170" version_string="1.0.1"><![CDATA[The journey was started for {name}.]]></phrase>
+  <phrase title="mj_journeys" version_id="1000170" version_string="1.0.1"><![CDATA[Member journeys]]></phrase>
+  <phrase title="mj_list" version_id="1000170" version_string="1.0.1"><![CDATA[List]]></phrase>
+  <phrase title="mj_list_hidden" version_id="1000170" version_string="1.0.1"><![CDATA[The list is hidden.]]></phrase>
+  <phrase title="mj_list_is_active" version_id="1000170" version_string="1.0.1"><![CDATA[List is enabled]]></phrase>
+  <phrase title="mj_list_is_active_explain" version_id="1000170" version_string="1.0.1"><![CDATA[When off, no new journeys start on this list and open ones are hidden.]]></phrase>
+  <phrase title="mj_list_settings" version_id="1000170" version_string="1.0.1"><![CDATA[List settings]]></phrase>
+  <phrase title="mj_list_title_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Shown as the page title and in the navigation.]]></phrase>
+  <phrase title="mj_member_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Member journey]]></phrase>
+  <phrase title="mj_members_can_skip" version_id="1000170" version_string="1.0.1"><![CDATA[Members can skip this step]]></phrase>
+  <phrase title="mj_members_can_skip_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Skipped steps count as finished for the list, but the completion award is only given when nothing was skipped.]]></phrase>
+  <phrase title="mj_new_member_list" version_id="1000170" version_string="1.0.1"><![CDATA[New member list]]></phrase>
+  <phrase title="mj_next_up" version_id="1000170" version_string="1.0.1"><![CDATA[Next up]]></phrase>
+  <phrase title="mj_no_award" version_id="1000170" version_string="1.0.1"><![CDATA[(None)]]></phrase>
+  <phrase title="mj_no_journey_right_now" version_id="1000170" version_string="1.0.1"><![CDATA[There is no checklist for you right now. New members get one when they join, and members who come back after a long break get a welcome back list.]]></phrase>
+  <phrase title="mj_no_steps_done_yet" version_id="1000170" version_string="1.0.1"><![CDATA[No steps done yet.]]></phrase>
+  <phrase title="mj_no_steps_yet" version_id="1000170" version_string="1.0.1"><![CDATA[No steps have been added to this list yet.]]></phrase>
+  <phrase title="mj_nothing_left_to_do" version_id="1000170" version_string="1.0.1"><![CDATA[Nothing left to do. Well done!]]></phrase>
+  <phrase title="mj_offer_days" version_id="1000170" version_string="1.0.1"><![CDATA[Keep the list open for]]></phrase>
+  <phrase title="mj_offer_days_new_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Members who joined within this many days get the list, and it stays open this many days after it starts. 0 gives it to every member who has not had it yet and keeps it open until finished.]]></phrase>
+  <phrase title="mj_offer_days_return_explain" version_id="1000170" version_string="1.0.1"><![CDATA[How many days the list stays open after the member returns. 0 keeps it open until finished.]]></phrase>
+  <phrase title="mj_please_choose_how_step_completes" version_id="1000170" version_string="1.0.1"><![CDATA[Please choose how this step completes.]]></phrase>
+  <phrase title="mj_please_enter_valid_icon" version_id="1000170" version_string="1.0.1"><![CDATA[Please enter a valid Font Awesome icon name, such as fa-comments.]]></phrase>
+  <phrase title="mj_plus_x_xp" version_id="1000170" version_string="1.0.1"><![CDATA[+{xp} XP]]></phrase>
+  <phrase title="mj_requested_list_not_found" version_id="1000170" version_string="1.0.1"><![CDATA[The requested list could not be found.]]></phrase>
+  <phrase title="mj_requested_step_not_found" version_id="1000170" version_string="1.0.1"><![CDATA[The requested step could not be found.]]></phrase>
+  <phrase title="mj_skip" version_id="1000170" version_string="1.0.1"><![CDATA[Skip]]></phrase>
+  <phrase title="mj_skipped" version_id="1000170" version_string="1.0.1"><![CDATA[Skipped]]></phrase>
+  <phrase title="mj_start" version_id="1000170" version_string="1.0.1"><![CDATA[Start]]></phrase>
+  <phrase title="mj_start_for_member" version_id="1000170" version_string="1.0.1"><![CDATA[Start for a member]]></phrase>
+  <phrase title="mj_start_for_member_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Starts the list fresh for this member, for example to try it on your own account. Any open journey on the same list is closed.]]></phrase>
+  <phrase title="mj_started_x" version_id="1000170" version_string="1.0.1"><![CDATA[Started {date}]]></phrase>
+  <phrase title="mj_step_description_explain" version_id="1000170" version_string="1.0.1"><![CDATA[A sentence or two telling the member what to do and why.]]></phrase>
+  <phrase title="mj_this_list_is_closed" version_id="1000170" version_string="1.0.1"><![CDATA[This list is closed. Steps you finish now are not counted.]]></phrase>
+  <phrase title="mj_to_do_x" version_id="1000170" version_string="1.0.1"><![CDATA[To do ({count})]]></phrase>
+  <phrase title="mj_undo_skip" version_id="1000170" version_string="1.0.1"><![CDATA[Undo skip]]></phrase>
+  <phrase title="mj_viewing_their_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Viewing their journey]]></phrase>
+  <phrase title="mj_welcome_back_list" version_id="1000170" version_string="1.0.1"><![CDATA[Welcome back list]]></phrase>
+  <phrase title="mj_x_of_y_steps_completed" version_id="1000170" version_string="1.0.1"><![CDATA[{done} of {total} steps completed]]></phrase>
+  <phrase title="mj_x_started_y_completed" version_id="1000170" version_string="1.0.1"><![CDATA[{started} started, {completed} finished]]></phrase>
+  <phrase title="mj_x_steps_to_go" version_id="1000170" version_string="1.0.1"><![CDATA[{count} steps to go]]></phrase>
+  <phrase title="mj_x_xp" version_id="1000170" version_string="1.0.1"><![CDATA[{xp} XP]]></phrase>
+  <phrase title="mj_xp" version_id="1000170" version_string="1.0.1"><![CDATA[XP]]></phrase>
+  <phrase title="mj_xp_earned_x_of_y" version_id="1000170" version_string="1.0.1"><![CDATA[XP earned: {xp} of {total}]]></phrase>
+  <phrase title="mj_xp_explain" version_id="1000170" version_string="1.0.1"><![CDATA[Points shown on the step. They add up as the member completes steps.]]></phrase>
+  <phrase title="mj_you_finished_this_list_with_x_xp" version_id="1000170" version_string="1.0.1"><![CDATA[You finished this list and earned {xp} XP. Thank you for being part of the community!]]></phrase>
+  <phrase title="mj_your_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Your journey]]></phrase>
+  <phrase title="nav.mjJourney" version_id="1000170" version_string="1.0.1"><![CDATA[Your journey]]></phrase>
+  <phrase title="permission.memberJourney_view" version_id="1000170" version_string="1.0.1"><![CDATA[Use the journey checklist]]></phrase>
+  <phrase title="permission_interface.memberJourney" version_id="1000170" version_string="1.0.1"><![CDATA[Member journey permissions]]></phrase>
+  <phrase title="widget_def.mj_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Member journey progress]]></phrase>
+  <phrase title="widget_def_desc.mj_journey" version_id="1000170" version_string="1.0.1"><![CDATA[Shows a member their journey checklist progress and next step while a list is open for them.]]></phrase>
 </phrases>

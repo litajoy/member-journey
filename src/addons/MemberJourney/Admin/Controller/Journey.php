@@ -21,17 +21,27 @@ class Journey extends AbstractController
 		$repo = $this->getJourneyRepo();
 		$lists = $repo->getLists();
 
-		$steps = [];
+		$stats = $repo->getListStats();
+		$awards = $this->getAwardTitles();
+
+		$blocks = [];
 		foreach ($lists AS $listId => $list)
 		{
-			$steps[$listId] = $repo->findStepsForList($listId, false)->fetch();
+			$blocks[] = [
+				'list' => $list,
+				'steps' => $repo->findStepsForList($listId, false)->fetch(),
+				'stats' => \XF::phrase('mj_x_started_y_completed', [
+					'started' => \XF::language()->numberFormat($stats[$listId]['started'] ?? 0),
+					'completed' => \XF::language()->numberFormat($stats[$listId]['completed'] ?? 0),
+				]),
+				'award' => isset($awards[$list->award_id])
+					? \XF::phrase('mj_award_x', ['award' => $awards[$list->award_id]])
+					: '',
+			];
 		}
 
 		return $this->view('MemberJourney:Journey\Index', 'mj_journey_index', [
-			'lists' => $lists,
-			'steps' => $steps,
-			'stats' => $repo->getListStats(),
-			'awards' => $this->getAwardTitles(),
+			'blocks' => $blocks,
 		]);
 	}
 
