@@ -1,0 +1,224 @@
+<?php
+
+namespace MemberJourney\Admin\Controller;
+
+use XF\Admin\Controller\AbstractController;
+use XF\Mvc\ParameterBag;
+
+class Journey extends AbstractController
+{
+	protected function preDispatchController($action, ParameterBag $params)
+	{
+		$visitor = \XF::visitor();
+		if (!$visitor->hasAdminPermission('memberJourney') && !$visitor->hasAdminPermission('user'))
+		{
+			throw $this->exception($this->noPermission());
+		}
+	}
+
+	public function actionIndex()
+	{
+		$repo = $this->getJourneyRepo();
+		$lists = $repo->getLists();
+
+		$steps = [];
+		foreach ($lists AS $listId => $list)
+		{
+			$steps[$listId] = $repo->findStepsForList($listId, false)->fetch();
+		}
+
+		return $this->view('MemberJourney:Journey\Index', 'mj_journey_index', [
+			'lists' => $lists,
+			'steps' => $steps,
+			'stats' => $repo->getListStats(),
+			'awards' => $this->getAwardTitles(),
+		]);
+	}
+
+	// ################################ LISTS ################################
+
+	public function actionEditList()
+	{
+		$list = $this->assertListExists($this->filter('list_id', 'str'));
+
+		return $this->view('MemberJourney:Journey\EditList', 'mj_list_edit', [
+			'list' => $list,
+			'awards' => $this->getAwardTitles(),
+			'awardsAvailable' => \XF::isAddOnActive('MemberAwards'),
+		]);
+	}
+
+	public function actionSaveList()
+	{
+		$this->assertPostOnly();
+
+		$list = $this->assertListExists($this->filter('list_id', 'str'));
+
+		$input = $this->filter([
+			'title' => 'str',
+			'description' => 'str',
+			'active' => 'bool',
+			'offer_days' => 'uint',
+			'inactive_days' => 'uint',
+			'award_id' => 'uint',
+		]);
+		if (!$list->isReturnList())
+		{
+			unset($input['inactive_days']);
+		}
+
+		$this->formAction()->basicEntitySave($list, $input)->run();
+
+		return $this->redirect($this->buildLink('member-journey') . $this->buildLinkHash('list-' . $list->list_id));
+	}
+
+	// ################################ STEPS ################################
+
+	protected function stepAddEdit(\MemberJourney\Entity\Step $step)
+	{
+		return $this->view('MemberJourney:Step\Edit', 'mj_step_edit', [
+			'step' => $step,
+			'lists' => $this->getJourneyRepo()->getLists(),
+			'criteria' => $this->getJourneyRepo()->getCriteria(),
+		]);
+	}
+
+	public function actionAdd()
+	{
+		/** @var \MemberJourney\Entity\Step $step */
+		$step = $this->em()->create('MemberJourney:Step');
+		$listId = $this->filter('list_id', 'str');
+		$step->list_id = $listId === 'return' ? 'return' : 'new';
+		$step->criterion = 'threads';
+
+		$max = $this->app->db()->fetchOne('SELECT MAX(display_order) FROM xf_mj_step WHERE list_id = ?', $step->list_id);
+		$step->display_order = intval($max) + 10;
+
+		return $this->stepAddEdit($step);
+	}
+
+	public function actionEdit(ParameterBag $params)
+	{
+		return $this->stepAddEdit($this->assertStepExists($params->step_id));
+	}
+
+	public function actionSave(ParameterBag $params)
+	{
+		$this->assertPostOnly();
+
+		$step = $params->step_id
+			? $this->assertStepExists($params->step_id)
+			: $this->em()->create('MemberJourney:Step');
+
+		$input = $this->filter([
+			'list_id' => 'str',
+			'title' => 'str',
+			'description' => 'str',
+			'icon' => 'str',
+			'xp' => 'uint',
+			'criterion' => 'str',
+			'target' => 'uint',
+			'button_text' => 'str',
+			'button_url' => 'str',
+			'can_skip' => 'bool',
+			'display_order' => 'uint',
+			'active' => 'bool',
+		]);
+		$input['list_id'] = $input['list_id'] === 'return' ? 'return' : 'new';
+		$input['target'] = max(1, $input['target']);
+
+		$this->formAction()->basicEntitySave($step, $input)->run();
+
+		return $this->redirect($this->buildLink('member-journey') . $this->buildLinkHash('step-' . $step->step_id));
+	}
+
+	public function actionDelete(ParameterBag $params)
+	{
+		$step = $this->assertStepExists($params->step_id);
+
+		/** @var \XF\ControllerPlugin\Delete $plugin */
+		$plugin = $this->plugin('XF:Delete');
+		return $plugin->actionDelete(
+			$step,
+			$this->buildLink('member-journey/delete', $step),
+			$this->buildLink('member-journey/edit', $step),
+			$this->buildLink('member-journey'),
+			$step->title
+		);
+	}
+
+	public function actionToggle()
+	{
+		/** @var \XF\ControllerPlugin\Toggle $plugin */
+		$plugin = $this->plugin('XF:Toggle');
+		return $plugin->actionToggle('MemberJourney:Step', 'active');
+	}
+
+	// ################################ MEMBERS ################################
+
+	/**
+	 * Start (or restart) a list for a member, for example to try it on your own account.
+	 */
+	public function actionStart()
+	{
+		$repo = $this->getJourneyRepo();
+
+		if ($this->isPost())
+		{
+			$username = $this->filter('username', 'str');
+			$listId = $this->filter('list_id', 'str') === 'return' ? 'return' : 'new';
+
+			/** @var \XF\Entity\User $user */
+			$user = $this->em()->findOne('XF:User', ['username' => $username]);
+			if (!$user)
+			{
+				return $this->error(\XF::phrase('requested_user_not_found'));
+			}
+
+			$journey = $repo->startJourney($user, $listId);
+			$repo->evaluateJourney($journey, false);
+
+			return $this->redirect($this->buildLink('member-journey'), \XF::phrase('mj_journey_started_for_x', ['name' => $user->username]));
+		}
+
+		return $this->view('MemberJourney:Journey\Start', 'mj_journey_start', [
+			'lists' => $repo->getLists(),
+			'username' => \XF::visitor()->username,
+		]);
+	}
+
+	// ################################ HELPERS ################################
+
+	protected function getAwardTitles()
+	{
+		if (!\XF::isAddOnActive('MemberAwards'))
+		{
+			return [];
+		}
+		return $this->app->db()->fetchPairs('SELECT award_id, title FROM xf_ma_award ORDER BY display_order, award_id');
+	}
+
+	/**
+	 * @return \MemberJourney\Entity\JourneyList
+	 */
+	protected function assertListExists($id)
+	{
+		return $this->assertRecordExists('MemberJourney:JourneyList', $id, null, 'mj_requested_list_not_found');
+	}
+
+	/**
+	 * @return \MemberJourney\Entity\Step
+	 */
+	protected function assertStepExists($id)
+	{
+		return $this->assertRecordExists('MemberJourney:Step', $id, null, 'mj_requested_step_not_found');
+	}
+
+	/**
+	 * @return \MemberJourney\Repository\Journey
+	 */
+	protected function getJourneyRepo()
+	{
+		return $this->repository('MemberJourney:Journey');
+	}
+}

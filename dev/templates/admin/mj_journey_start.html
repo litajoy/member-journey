@@ -1,0 +1,21 @@
+<xf:title>{{ phrase('mj_start_for_member') }}</xf:title>
+
+<xf:form action="{{ link('member-journey/start') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="username" value="{$username}" ac="single" label="{{ phrase('user_name') }}" />
+
+			<xf:radiorow name="list_id" value="new" label="{{ phrase('mj_list') }}">
+				<xf:foreach loop="$lists" key="$listId" value="$list">
+					<xf:option value="{$listId}" label="{$list.title}"
+						hint="{{ $listId == 'return' ? phrase('mj_welcome_back_list') : phrase('mj_new_member_list') }}" />
+				</xf:foreach>
+			</xf:radiorow>
+
+			<xf:formrow>
+				<div class="formRow-explain">{{ phrase('mj_start_for_member_explain') }}</div>
+			</xf:formrow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_start') }}" icon="save" />
+	</div>
+</xf:form>

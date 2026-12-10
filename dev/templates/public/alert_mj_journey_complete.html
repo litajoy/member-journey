@@ -1,0 +1,11 @@
+<xf:if is="$extra.award_title">
+	{{ phrase('mj_alert_completed_x_with_award_y', {
+		'title': '<a href="' . link('journey') . '" class="fauxBlockLink-blockLink">' . $extra.title . '</a>',
+		'award': $extra.award_title
+	}) }}
+<xf:else />
+	{{ phrase('mj_alert_completed_x', {
+		'title': '<a href="' . link('journey') . '" class="fauxBlockLink-blockLink">' . $extra.title . '</a>',
+		'xp': number($extra.xp)
+	}) }}
+</xf:if>

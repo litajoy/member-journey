@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="controller_pre_dispatch" execute_order="10" callback_class="MemberJourney\Listener" callback_method="controllerPreDispatch" active="1" hint="" description="Starts journeys for new and returning members"/>
+  <listener event_id="entity_structure" execute_order="10" callback_class="MemberJourney\Listener" callback_method="userEntityStructure" active="1" hint="XF\Entity\User" description="Adds journey columns to users"/>
+</code_event_listeners>

@@ -1,0 +1,10 @@
+<xf:title>{{ phrase('mj_hide_this_list') }}</xf:title>
+
+<xf:form action="{{ link('journey/dismiss') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:inforow rowtype="confirm">{{ phrase('mj_hide_list_confirm', {'title': $list.title}) }}</xf:inforow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_hide_this_list') }}" rowtype="simple" />
+	</div>
+</xf:form>

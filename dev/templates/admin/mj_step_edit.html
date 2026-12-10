@@ -1,0 +1,59 @@
+<xf:if is="$step.isInsert()">
+	<xf:title>{{ phrase('mj_add_step') }}</xf:title>
+<xf:else />
+	<xf:title>{{ phrase('mj_edit_step') }}: {$step.title}</xf:title>
+</xf:if>
+
+<xf:pageaction if="$step.isUpdate()">
+	<xf:button href="{{ link('member-journey/delete', $step) }}" icon="delete" overlay="true" />
+</xf:pageaction>
+
+<xf:form action="{{ link('member-journey/save', $step) }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:selectrow name="list_id" value="{$step.list_id}" label="{{ phrase('mj_list') }}">
+				<xf:foreach loop="$lists" key="$listId" value="$list">
+					<xf:option value="{$listId}">{$list.title} ({{ $listId == 'return' ? phrase('mj_welcome_back_list') : phrase('mj_new_member_list') }})</xf:option>
+				</xf:foreach>
+			</xf:selectrow>
+
+			<xf:textboxrow name="title" value="{$step.title}" maxlength="{{ max_length($step, 'title') }}"
+				label="{{ phrase('title') }}" />
+
+			<xf:textarearow name="description" value="{$step.description}" autosize="true"
+				label="{{ phrase('description') }}" explain="{{ phrase('mj_step_description_explain') }}" />
+
+			<xf:radiorow name="criterion" value="{$step.criterion}" label="{{ phrase('mj_completes_when') }}">
+				<xf:foreach loop="$criteria" key="$criterionId" value="$criterion">
+					<xf:option value="{$criterionId}" label="{{ phrase_dynamic('mj_criterion_' . $criterionId) }}"
+						hint="{{ phrase_dynamic('mj_criterion_' . $criterionId . '_explain') }}" />
+				</xf:foreach>
+			</xf:radiorow>
+
+			<xf:numberboxrow name="target" value="{$step.target}" min="1"
+				label="{{ phrase('mj_how_many') }}" explain="{{ phrase('mj_how_many_explain') }}" />
+
+			<xf:numberboxrow name="xp" value="{$step.xp}" min="0"
+				label="{{ phrase('mj_xp') }}" explain="{{ phrase('mj_xp_explain') }}" />
+
+			<xf:textboxrow name="icon" value="{$step.icon}" dir="ltr"
+				label="{{ phrase('mj_icon') }}" explain="{{ phrase('mj_icon_explain') }}" />
+
+			<xf:textboxrow name="button_text" value="{$step.button_text}" maxlength="{{ max_length($step, 'button_text') }}"
+				label="{{ phrase('mj_button_text') }}" explain="{{ phrase('mj_button_text_explain') }}" />
+
+			<xf:textboxrow name="button_url" value="{$step.button_url}" dir="ltr" maxlength="{{ max_length($step, 'button_url') }}"
+				label="{{ phrase('mj_button_link') }}" explain="{{ phrase('mj_button_link_explain') }}" />
+
+			<xf:numberboxrow name="display_order" value="{$step.display_order}" min="0"
+				label="{{ phrase('display_order') }}" />
+
+			<xf:checkboxrow>
+				<xf:option name="can_skip" selected="$step.can_skip" label="{{ phrase('mj_members_can_skip') }}"
+					hint="{{ phrase('mj_members_can_skip_explain') }}" />
+				<xf:option name="active" selected="$step.active" label="{{ phrase('enabled') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>

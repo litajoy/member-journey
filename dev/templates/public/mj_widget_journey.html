@@ -1,0 +1,26 @@
+<xf:css src="mj_journey.less" />
+
+<div class="block mjWidget" {{ widget_data($widget) }}>
+	<div class="block-container">
+		<h3 class="block-minorHeader"><a href="{{ link('journey') }}">{$title}</a></h3>
+		<div class="block-body block-row">
+			<div class="mjSummary mjSummary--small">
+				<xf:macro id="mj_journey_macros::ring" arg-done="{$data.done}" arg-total="{$data.total}" arg-percent="{$data.percent}" arg-size="small" />
+				<div class="mjSummary-main">
+					<div class="mjSummary-title">{{ phrase('mj_x_of_y_steps_completed', {'done': $data.done, 'total': $data.total}) }}</div>
+					<xf:macro id="mj_journey_macros::bar" arg-percent="{$data.percent}" />
+				</div>
+			</div>
+			<xf:if is="$data.next">
+				<div class="mjWidget-next">
+					<span class="mjBadge mjBadge--next">{{ phrase('mj_next_up') }}</span>
+					<a href="{{ link('journey') }}">{$data.next.title}</a>
+				</div>
+			</xf:if>
+			<div class="mjWidget-actions">
+				<a href="{{ link('journey') }}" class="button button--small button--primary"><span class="button-text">{{ phrase('mj_continue') }}</span></a>
+				<span class="mjWidget-xp"><xf:fa icon="fa-bolt" /> {{ phrase('mj_x_xp', {'xp': number($data.xp)}) }}</span>
+			</div>
+		</div>
+	</div>
+</div>

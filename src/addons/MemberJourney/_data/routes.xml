@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="member-journey" format=":int&lt;step_id&gt;/" controller="MemberJourney:Journey" context="memberJourney"/>
+  <route route_type="public" route_prefix="journey" format="" controller="MemberJourney:Journey" context="mjJourney"/>
+</routes>

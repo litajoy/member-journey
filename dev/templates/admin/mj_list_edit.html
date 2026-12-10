@@ -1,0 +1,50 @@
+<xf:title>{{ phrase('mj_list_settings') }}: {$list.title}</xf:title>
+
+<xf:form action="{{ link('member-journey/save-list') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:formrow label="{{ phrase('mj_list') }}">
+				<xf:if is="$list.isReturnList()">{{ phrase('mj_welcome_back_list') }}<xf:else />{{ phrase('mj_new_member_list') }}</xf:if>
+			</xf:formrow>
+
+			<xf:textboxrow name="title" value="{$list.title}" maxlength="{{ max_length($list, 'title') }}"
+				label="{{ phrase('title') }}" explain="{{ phrase('mj_list_title_explain') }}" />
+
+			<xf:textarearow name="description" value="{$list.description}" autosize="true"
+				label="{{ phrase('description') }}" />
+
+			<xf:if is="$list.isReturnList()">
+				<xf:numberboxrow name="inactive_days" value="{$list.inactive_days}" min="1"
+					label="{{ phrase('mj_inactive_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_inactive_days_explain') }}" />
+				<xf:numberboxrow name="offer_days" value="{$list.offer_days}" min="0"
+					label="{{ phrase('mj_offer_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_offer_days_return_explain') }}" />
+			<xf:else />
+				<xf:numberboxrow name="offer_days" value="{$list.offer_days}" min="0"
+					label="{{ phrase('mj_offer_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_offer_days_new_explain') }}" />
+			</xf:if>
+
+			<xf:if is="$awardsAvailable">
+				<xf:selectrow name="award_id" value="{$list.award_id}" label="{{ phrase('mj_award_on_completion') }}"
+					explain="{{ phrase('mj_award_on_completion_explain') }}">
+					<xf:option value="0">{{ phrase('mj_no_award') }}</xf:option>
+					<xf:foreach loop="$awards" key="$awardId" value="$awardTitle">
+						<xf:option value="{$awardId}">{$awardTitle}</xf:option>
+					</xf:foreach>
+				</xf:selectrow>
+			<xf:else />
+				<xf:hiddenval name="award_id">{$list.award_id}</xf:hiddenval>
+				<xf:formrow label="{{ phrase('mj_award_on_completion') }}">{{ phrase('mj_awards_addon_not_active') }}</xf:formrow>
+			</xf:if>
+
+			<xf:checkboxrow>
+				<xf:option name="active" selected="$list.active" label="{{ phrase('mj_list_is_active') }}"
+					hint="{{ phrase('mj_list_is_active_explain') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+	<xf:hiddenval name="list_id">{$list.list_id}</xf:hiddenval>
+</xf:form>

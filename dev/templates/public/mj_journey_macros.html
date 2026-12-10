@@ -1,0 +1,26 @@
+<xf:macro id="ring" arg-done="0" arg-total="0" arg-percent="0" arg-size="">
+	<div class="mjRing {{ $size ? 'mjRing--' . $size : '' }}">
+		<svg viewBox="0 0 36 36" aria-hidden="true">
+			<circle class="mjRing-track" cx="18" cy="18" r="15.9155" />
+			<circle class="mjRing-value" cx="18" cy="18" r="15.9155" stroke-dasharray="{$percent} 100" />
+		</svg>
+		<span class="mjRing-label"><b>{$done}</b>/{$total}</span>
+	</div>
+</xf:macro>
+
+<xf:macro id="bar" arg-percent="0" arg-label="">
+	<div class="mjBar {{ $label ? 'mjBar--labeled' : '' }}">
+		<span class="mjBar-fill" style="width: {$percent}%"></span>
+		<xf:if is="$label"><span class="mjBar-label">{$label}</span></xf:if>
+	</div>
+</xf:macro>
+
+<xf:macro id="step_button" arg-step="!" arg-primary="{{ false }}">
+	<xf:if is="$step.button_text && $step.button_link">
+		<xf:if is="$step.isClickStep()">
+			<a href="{{ link('journey/go', null, {'step_id': $step.step_id, 't': csrf_token()}) }}" class="button button--small {{ $primary ? 'button--primary' : '' }}"><span class="button-text">{$step.button_text}</span></a>
+		<xf:else />
+			<a href="{$step.button_link}" class="button button--small {{ $primary ? 'button--primary' : '' }}"><span class="button-text">{$step.button_text}</span></a>
+		</xf:if>
+	</xf:if>
+</xf:macro>

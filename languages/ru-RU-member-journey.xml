@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language title="Русский" language_code="ru-RU" text_direction="LTR" export_version="2">
+  <phrase title="admin_navigation.memberJourney" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Путь участника]]></phrase>
+  <phrase title="admin_permission.memberJourney" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Управление путём участника]]></phrase>
+  <phrase title="alert_opt_out.mj_journey_complete" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Завершает список шагов]]></phrase>
+  <phrase title="mj_add_step" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Добавить шаг]]></phrase>
+  <phrase title="mj_admin_intro" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[<b>Список для новичков</b> запускается для зарегистрировавшихся участников. <b>Список «С возвращением»</b> запускается для участников, которые вернулись после долгого отсутствия. Шаги отмечаются сами по реальной активности. В списке «С возвращением» считается только активность после возвращения.]]></phrase>
+  <phrase title="mj_alert_completed_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Вы прошли {title} и набрали {xp} XP. Отлично!]]></phrase>
+  <phrase title="mj_alert_completed_x_with_award_y" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Вы прошли {title} и получили награду «{award}». Отлично!]]></phrase>
+  <phrase title="mj_all_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Все ({count})]]></phrase>
+  <phrase title="mj_award_on_completion" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Награда за завершение]]></phrase>
+  <phrase title="mj_award_on_completion_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Награда из дополнения «Награды участников», которая выдаётся, когда все шаги выполнены (без пропусков). Повторно не выдаётся, пока участник её носит.]]></phrase>
+  <phrase title="mj_award_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Награда: {award}]]></phrase>
+  <phrase title="mj_awards_addon_not_active" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Установите и включите дополнение «Награды участников», чтобы выдавать награду за завершение.]]></phrase>
+  <phrase title="mj_button_link" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Ссылка кнопки]]></phrase>
+  <phrase title="mj_button_link_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Маршрут форума, например <code>account/avatar</code>, <code>forums/create-thread</code>, <code>whats-new/posts</code> или <code>members</code>, путь, начинающийся с /, или полный URL.]]></phrase>
+  <phrase title="mj_button_text" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Текст кнопки]]></phrase>
+  <phrase title="mj_button_text_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Необязательная кнопка действия, например «Создать тему». Оставьте пустым, если кнопка не нужна.]]></phrase>
+  <phrase title="mj_completes_when" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Выполнен, когда]]></phrase>
+  <phrase title="mj_continue" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Продолжить]]></phrase>
+  <phrase title="mj_criterion_about" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Заполнен профиль]]></phrase>
+  <phrase title="mj_criterion_about_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Город, сайт, «о себе» или любое дополнительное поле профиля.]]></phrase>
+  <phrase title="mj_criterion_avatar" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Есть аватар]]></phrase>
+  <phrase title="mj_criterion_avatar_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Загруженный аватар или Gravatar.]]></phrase>
+  <phrase title="mj_criterion_click" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Участник нажал кнопку]]></phrase>
+  <phrase title="mj_criterion_click_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Выполняется, когда участник нажимает кнопку шага, например чтобы прочитать правила или посмотреть новое.]]></phrase>
+  <phrase title="mj_criterion_follow" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Подписался на участников]]></phrase>
+  <phrase title="mj_criterion_follow_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Участники, на которых он подписан.]]></phrase>
+  <phrase title="mj_criterion_join" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Сразу]]></phrase>
+  <phrase title="mj_criterion_join_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Выполняется, как только список начинается. Приятная первая галочка.]]></phrase>
+  <phrase title="mj_criterion_profile_posts" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Написал сообщения в профилях]]></phrase>
+  <phrase title="mj_criterion_profile_posts_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Видимые сообщения участника в профилях других участников.]]></phrase>
+  <phrase title="mj_criterion_reactions_given" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Поставил реакции]]></phrase>
+  <phrase title="mj_criterion_reactions_given_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Реакции, которые участник поставил на любой контент.]]></phrase>
+  <phrase title="mj_criterion_reactions_received" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Получил реакции]]></phrase>
+  <phrase title="mj_criterion_reactions_received_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Реакции других участников на контент участника.]]></phrase>
+  <phrase title="mj_criterion_replies" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Ответил в темах]]></phrase>
+  <phrase title="mj_criterion_replies_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Ответы в разных темах: несколько ответов в одной теме считаются за один.]]></phrase>
+  <phrase title="mj_criterion_signature" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Есть подпись]]></phrase>
+  <phrase title="mj_criterion_signature_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Подпись под сообщениями участника.]]></phrase>
+  <phrase title="mj_criterion_threads" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Создал темы]]></phrase>
+  <phrase title="mj_criterion_threads_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Видимые темы, созданные участником.]]></phrase>
+  <phrase title="mj_days" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[дн.]]></phrase>
+  <phrase title="mj_done" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Готово]]></phrase>
+  <phrase title="mj_done_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Готово ({count})]]></phrase>
+  <phrase title="mj_edit_step" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Редактировать шаг]]></phrase>
+  <phrase title="mj_hide_list_confirm" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Скрыть «{title}»? Список перестанет показываться в навигации и боковой панели. Шаги можно выполнять и дальше, но список не вернётся.]]></phrase>
+  <phrase title="mj_hide_this_list" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Скрыть этот список]]></phrase>
+  <phrase title="mj_how_many" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Сколько]]></phrase>
+  <phrase title="mj_how_many_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Для шагов, которые что-то считают (темы, ответы, реакции, подписки, сообщения в профилях). Для остальных не используется.]]></phrase>
+  <phrase title="mj_icon" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Значок]]></phrase>
+  <phrase title="mj_icon_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Значок Font Awesome, который показывается, пока шаг не выполнен, например <code>fa-comments</code>. Оставьте пустым для значка по умолчанию.]]></phrase>
+  <phrase title="mj_inactive_days" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Отсутствовал не меньше]]></phrase>
+  <phrase title="mj_inactive_days_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Участник, который вернулся после стольких дней без посещений, получает список «С возвращением».]]></phrase>
+  <phrase title="mj_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Путь участника]]></phrase>
+  <phrase title="mj_journey_started_for_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Путь запущен для {name}.]]></phrase>
+  <phrase title="mj_journeys" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пути участников]]></phrase>
+  <phrase title="mj_list" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список]]></phrase>
+  <phrase title="mj_list_hidden" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список скрыт.]]></phrase>
+  <phrase title="mj_list_is_active" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список включён]]></phrase>
+  <phrase title="mj_list_is_active_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Если выключить, новые пути по этому списку не начинаются, а открытые скрываются.]]></phrase>
+  <phrase title="mj_list_settings" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Настройки списка]]></phrase>
+  <phrase title="mj_list_title_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Показывается как заголовок страницы и в навигации.]]></phrase>
+  <phrase title="mj_member_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Путь участника]]></phrase>
+  <phrase title="mj_members_can_skip" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Участники могут пропустить шаг]]></phrase>
+  <phrase title="mj_members_can_skip_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пропущенные шаги считаются закрытыми, но награда за завершение выдаётся, только если ничего не пропущено.]]></phrase>
+  <phrase title="mj_new_member_list" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список для новичков]]></phrase>
+  <phrase title="mj_next_up" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Следующий]]></phrase>
+  <phrase title="mj_no_award" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[(Нет)]]></phrase>
+  <phrase title="mj_no_journey_right_now" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Сейчас для вас нет списка шагов. Новички получают его при регистрации, а участники, вернувшиеся после долгого перерыва, — список «С возвращением».]]></phrase>
+  <phrase title="mj_no_steps_done_yet" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пока ни один шаг не выполнен.]]></phrase>
+  <phrase title="mj_no_steps_yet" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[В этом списке пока нет шагов.]]></phrase>
+  <phrase title="mj_nothing_left_to_do" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Больше ничего не осталось. Отлично!]]></phrase>
+  <phrase title="mj_offer_days" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Держать список открытым]]></phrase>
+  <phrase title="mj_offer_days_new_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список получают участники, зарегистрировавшиеся за это число дней, и он остаётся открытым столько же дней после начала. 0 — получают все участники, у которых его ещё не было, и список открыт до завершения.]]></phrase>
+  <phrase title="mj_offer_days_return_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Сколько дней список остаётся открытым после возвращения участника. 0 — до завершения.]]></phrase>
+  <phrase title="mj_please_choose_how_step_completes" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Выберите, когда шаг считается выполненным.]]></phrase>
+  <phrase title="mj_please_enter_valid_icon" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Укажите корректное имя значка Font Awesome, например fa-comments.]]></phrase>
+  <phrase title="mj_plus_x_xp" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[+{xp} XP]]></phrase>
+  <phrase title="mj_requested_list_not_found" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Запрошенный список не найден.]]></phrase>
+  <phrase title="mj_requested_step_not_found" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Запрошенный шаг не найден.]]></phrase>
+  <phrase title="mj_skip" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пропустить]]></phrase>
+  <phrase title="mj_skipped" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пропущено]]></phrase>
+  <phrase title="mj_start" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Запустить]]></phrase>
+  <phrase title="mj_start_for_member" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Запустить для участника]]></phrase>
+  <phrase title="mj_start_for_member_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Запускает список заново для этого участника, например чтобы попробовать на своём аккаунте. Открытый путь по этому же списку закрывается.]]></phrase>
+  <phrase title="mj_started_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Начато {date}]]></phrase>
+  <phrase title="mj_step_description_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Одно-два предложения о том, что нужно сделать и зачем.]]></phrase>
+  <phrase title="mj_this_list_is_closed" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Этот список закрыт. Шаги, выполненные сейчас, не засчитываются.]]></phrase>
+  <phrase title="mj_to_do_x" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Сделать ({count})]]></phrase>
+  <phrase title="mj_undo_skip" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Вернуть шаг]]></phrase>
+  <phrase title="mj_viewing_their_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Смотрит свой путь]]></phrase>
+  <phrase title="mj_welcome_back_list" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Список «С возвращением»]]></phrase>
+  <phrase title="mj_x_of_y_steps_completed" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Выполнено шагов: {done} из {total}]]></phrase>
+  <phrase title="mj_x_started_y_completed" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[начали: {started}, завершили: {completed}]]></phrase>
+  <phrase title="mj_x_steps_to_go" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[осталось шагов: {count}]]></phrase>
+  <phrase title="mj_x_xp" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[{xp} XP]]></phrase>
+  <phrase title="mj_xp" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Опыт (XP)]]></phrase>
+  <phrase title="mj_xp_earned_x_of_y" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Набрано XP: {xp} из {total}]]></phrase>
+  <phrase title="mj_xp_explain" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Очки, которые показываются на шаге. Они суммируются по мере выполнения шагов.]]></phrase>
+  <phrase title="mj_you_finished_this_list_with_x_xp" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Вы прошли этот список и набрали {xp} XP. Спасибо, что вы с нами!]]></phrase>
+  <phrase title="mj_your_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Ваш путь]]></phrase>
+  <phrase title="nav.mjJourney" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Ваш путь]]></phrase>
+  <phrase title="permission.memberJourney_view" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Пользоваться списком шагов]]></phrase>
+  <phrase title="permission_interface.memberJourney" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Права пути участника]]></phrase>
+  <phrase title="widget_def.mj_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Прогресс пути участника]]></phrase>
+  <phrase title="widget_def_desc.mj_journey" addon_id="MemberJourney" version_id="1000070" version_string="1.0.0"><![CDATA[Показывает участнику прогресс его списка шагов и следующий шаг, пока список открыт.]]></phrase>
+</language>

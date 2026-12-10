@@ -1,0 +1,65 @@
+<xf:title>{{ phrase('mj_member_journey') }}</xf:title>
+
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('member-journey/add') }}" icon="add">{{ phrase('mj_add_step') }}</xf:button>
+		<xf:button href="{{ link('member-journey/start') }}" overlay="true">{{ phrase('mj_start_for_member') }}</xf:button>
+	</div>
+</xf:pageaction>
+
+<div class="blockMessage blockMessage--small">{{ phrase('mj_admin_intro') }}</div>
+
+<xf:foreach loop="$lists" key="$listId" value="$list">
+	<xf:set var="$listSteps" value="{$steps.{$listId}}" />
+	<xf:set var="$listStats" value="{$stats.{$listId}}" />
+	<xf:form action="{{ link('member-journey/toggle') }}" class="block" ajax="true" id="list-{$listId}">
+		<div class="block-container">
+			<h2 class="block-header">
+				{$list.title}
+					<span class="block-desc">
+						<xf:if is="$listId == 'return'">{{ phrase('mj_welcome_back_list') }}<xf:else />{{ phrase('mj_new_member_list') }}</xf:if>
+						&middot;
+						<xf:if is="$list.active">{{ phrase('enabled') }}<xf:else />{{ phrase('disabled') }}</xf:if>
+						&middot;
+						{{ phrase('mj_x_started_y_completed', {
+							'started': number($listStats.started ?: 0),
+							'completed': number($listStats.completed ?: 0)
+						}) }}
+						<xf:set var="$awardId" value="{$list.award_id}" />
+						<xf:if is="$awardId && $awards.{$awardId}">
+							&middot; {{ phrase('mj_award_x', {'award': $awards.{$awardId}}) }}
+						</xf:if>
+					</span>
+			</h2>
+			<div class="block-body">
+				<xf:if is="$listSteps is not empty">
+					<xf:datalist>
+						<xf:foreach loop="$listSteps" value="$step">
+							<xf:datarow rowclass="{{ $step.active ? '' : 'dataList-row--disabled' }}" id="step-{$step.step_id}">
+								<xf:cell class="dataList-cell--min dataList-cell--alt">
+									<span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="{{ $step.getIconName() }}" /></span>
+								</xf:cell>
+								<xf:main href="{{ link('member-journey/edit', $step) }}" label="{$step.title}"
+									hint="{{ phrase('mj_x_xp', {'xp': $step.xp}) }}"
+									explain="{{ phrase_dynamic('mj_criterion_' . $step.criterion) }}{{ $step.goal > 1 ? ' (' . $step.goal . ')' : '' }}" />
+								<xf:toggle name="active[{$step.step_id}]" selected="$step.active"
+									class="dataList-cell--separated" submit="true"
+									tooltip="{{ phrase('enable_disable_x', {'title': $step.title}) }}" />
+								<xf:delete href="{{ link('member-journey/delete', $step) }}" />
+							</xf:datarow>
+						</xf:foreach>
+					</xf:datalist>
+				<xf:else />
+					<div class="block-row">{{ phrase('mj_no_steps_yet') }}</div>
+				</xf:if>
+			</div>
+			<div class="block-footer block-footer--split">
+				<span class="block-footer-counter">{{ display_totals($listSteps) }}</span>
+				<span class="block-footer-controls">
+					<xf:button href="{{ link('member-journey/edit-list', null, {'list_id': $listId}) }}" class="button--small">{{ phrase('mj_list_settings') }}</xf:button>
+					<xf:button href="{{ link('member-journey/add', null, {'list_id': $listId}) }}" icon="add" class="button--small">{{ phrase('mj_add_step') }}</xf:button>
+				</span>
+			</div>
+		</div>
+	</xf:form>
+</xf:foreach>

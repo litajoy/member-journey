@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation>
+  <navigation_entry navigation_id="mjJourney" parent_navigation_id="" display_order="450" navigation_type_id="basic" enabled="1"><![CDATA[{"link":"{{ link('journey') }}","display_condition":"$xf.visitor.user_id && $xf.visitor.mj_journey_cache.open","extra_attributes":[]}]]></navigation_entry>
+</navigation>

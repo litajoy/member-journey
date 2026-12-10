@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="mj_journey_index" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('mj_member_journey') }}</xf:title>
+
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('member-journey/add') }}" icon="add">{{ phrase('mj_add_step') }}</xf:button>
+		<xf:button href="{{ link('member-journey/start') }}" overlay="true">{{ phrase('mj_start_for_member') }}</xf:button>
+	</div>
+</xf:pageaction>
+
+<div class="blockMessage blockMessage--small">{{ phrase('mj_admin_intro') }}</div>
+
+<xf:foreach loop="$lists" key="$listId" value="$list">
+	<xf:set var="$listSteps" value="{$steps.{$listId}}" />
+	<xf:set var="$listStats" value="{$stats.{$listId}}" />
+	<xf:form action="{{ link('member-journey/toggle') }}" class="block" ajax="true" id="list-{$listId}">
+		<div class="block-container">
+			<h2 class="block-header">
+				{$list.title}
+					<span class="block-desc">
+						<xf:if is="$listId == 'return'">{{ phrase('mj_welcome_back_list') }}<xf:else />{{ phrase('mj_new_member_list') }}</xf:if>
+						&middot;
+						<xf:if is="$list.active">{{ phrase('enabled') }}<xf:else />{{ phrase('disabled') }}</xf:if>
+						&middot;
+						{{ phrase('mj_x_started_y_completed', {
+							'started': number($listStats.started ?: 0),
+							'completed': number($listStats.completed ?: 0)
+						}) }}
+						<xf:set var="$awardId" value="{$list.award_id}" />
+						<xf:if is="$awardId && $awards.{$awardId}">
+							&middot; {{ phrase('mj_award_x', {'award': $awards.{$awardId}}) }}
+						</xf:if>
+					</span>
+			</h2>
+			<div class="block-body">
+				<xf:if is="$listSteps is not empty">
+					<xf:datalist>
+						<xf:foreach loop="$listSteps" value="$step">
+							<xf:datarow rowclass="{{ $step.active ? '' : 'dataList-row--disabled' }}" id="step-{$step.step_id}">
+								<xf:cell class="dataList-cell--min dataList-cell--alt">
+									<span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="{{ $step.getIconName() }}" /></span>
+								</xf:cell>
+								<xf:main href="{{ link('member-journey/edit', $step) }}" label="{$step.title}"
+									hint="{{ phrase('mj_x_xp', {'xp': $step.xp}) }}"
+									explain="{{ phrase_dynamic('mj_criterion_' . $step.criterion) }}{{ $step.goal > 1 ? ' (' . $step.goal . ')' : '' }}" />
+								<xf:toggle name="active[{$step.step_id}]" selected="$step.active"
+									class="dataList-cell--separated" submit="true"
+									tooltip="{{ phrase('enable_disable_x', {'title': $step.title}) }}" />
+								<xf:delete href="{{ link('member-journey/delete', $step) }}" />
+							</xf:datarow>
+						</xf:foreach>
+					</xf:datalist>
+				<xf:else />
+					<div class="block-row">{{ phrase('mj_no_steps_yet') }}</div>
+				</xf:if>
+			</div>
+			<div class="block-footer block-footer--split">
+				<span class="block-footer-counter">{{ display_totals($listSteps) }}</span>
+				<span class="block-footer-controls">
+					<xf:button href="{{ link('member-journey/edit-list', null, {'list_id': $listId}) }}" class="button--small">{{ phrase('mj_list_settings') }}</xf:button>
+					<xf:button href="{{ link('member-journey/add', null, {'list_id': $listId}) }}" icon="add" class="button--small">{{ phrase('mj_add_step') }}</xf:button>
+				</span>
+			</div>
+		</div>
+	</xf:form>
+</xf:foreach>
+]]></template>
+  <template type="admin" title="mj_journey_start" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('mj_start_for_member') }}</xf:title>
+
+<xf:form action="{{ link('member-journey/start') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="username" value="{$username}" ac="single" label="{{ phrase('user_name') }}" />
+
+			<xf:radiorow name="list_id" value="new" label="{{ phrase('mj_list') }}">
+				<xf:foreach loop="$lists" key="$listId" value="$list">
+					<xf:option value="{$listId}" label="{$list.title}"
+						hint="{{ $listId == 'return' ? phrase('mj_welcome_back_list') : phrase('mj_new_member_list') }}" />
+				</xf:foreach>
+			</xf:radiorow>
+
+			<xf:formrow>
+				<div class="formRow-explain">{{ phrase('mj_start_for_member_explain') }}</div>
+			</xf:formrow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_start') }}" icon="save" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="mj_list_edit" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('mj_list_settings') }}: {$list.title}</xf:title>
+
+<xf:form action="{{ link('member-journey/save-list') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:formrow label="{{ phrase('mj_list') }}">
+				<xf:if is="$list.isReturnList()">{{ phrase('mj_welcome_back_list') }}<xf:else />{{ phrase('mj_new_member_list') }}</xf:if>
+			</xf:formrow>
+
+			<xf:textboxrow name="title" value="{$list.title}" maxlength="{{ max_length($list, 'title') }}"
+				label="{{ phrase('title') }}" explain="{{ phrase('mj_list_title_explain') }}" />
+
+			<xf:textarearow name="description" value="{$list.description}" autosize="true"
+				label="{{ phrase('description') }}" />
+
+			<xf:if is="$list.isReturnList()">
+				<xf:numberboxrow name="inactive_days" value="{$list.inactive_days}" min="1"
+					label="{{ phrase('mj_inactive_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_inactive_days_explain') }}" />
+				<xf:numberboxrow name="offer_days" value="{$list.offer_days}" min="0"
+					label="{{ phrase('mj_offer_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_offer_days_return_explain') }}" />
+			<xf:else />
+				<xf:numberboxrow name="offer_days" value="{$list.offer_days}" min="0"
+					label="{{ phrase('mj_offer_days') }}" units="{{ phrase('mj_days') }}"
+					explain="{{ phrase('mj_offer_days_new_explain') }}" />
+			</xf:if>
+
+			<xf:if is="$awardsAvailable">
+				<xf:selectrow name="award_id" value="{$list.award_id}" label="{{ phrase('mj_award_on_completion') }}"
+					explain="{{ phrase('mj_award_on_completion_explain') }}">
+					<xf:option value="0">{{ phrase('mj_no_award') }}</xf:option>
+					<xf:foreach loop="$awards" key="$awardId" value="$awardTitle">
+						<xf:option value="{$awardId}">{$awardTitle}</xf:option>
+					</xf:foreach>
+				</xf:selectrow>
+			<xf:else />
+				<xf:hiddenval name="award_id">{$list.award_id}</xf:hiddenval>
+				<xf:formrow label="{{ phrase('mj_award_on_completion') }}">{{ phrase('mj_awards_addon_not_active') }}</xf:formrow>
+			</xf:if>
+
+			<xf:checkboxrow>
+				<xf:option name="active" selected="$list.active" label="{{ phrase('mj_list_is_active') }}"
+					hint="{{ phrase('mj_list_is_active_explain') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+	<xf:hiddenval name="list_id">{$list.list_id}</xf:hiddenval>
+</xf:form>
+]]></template>
+  <template type="admin" title="mj_step_edit" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:if is="$step.isInsert()">
+	<xf:title>{{ phrase('mj_add_step') }}</xf:title>
+<xf:else />
+	<xf:title>{{ phrase('mj_edit_step') }}: {$step.title}</xf:title>
+</xf:if>
+
+<xf:pageaction if="$step.isUpdate()">
+	<xf:button href="{{ link('member-journey/delete', $step) }}" icon="delete" overlay="true" />
+</xf:pageaction>
+
+<xf:form action="{{ link('member-journey/save', $step) }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:selectrow name="list_id" value="{$step.list_id}" label="{{ phrase('mj_list') }}">
+				<xf:foreach loop="$lists" key="$listId" value="$list">
+					<xf:option value="{$listId}">{$list.title} ({{ $listId == 'return' ? phrase('mj_welcome_back_list') : phrase('mj_new_member_list') }})</xf:option>
+				</xf:foreach>
+			</xf:selectrow>
+
+			<xf:textboxrow name="title" value="{$step.title}" maxlength="{{ max_length($step, 'title') }}"
+				label="{{ phrase('title') }}" />
+
+			<xf:textarearow name="description" value="{$step.description}" autosize="true"
+				label="{{ phrase('description') }}" explain="{{ phrase('mj_step_description_explain') }}" />
+
+			<xf:radiorow name="criterion" value="{$step.criterion}" label="{{ phrase('mj_completes_when') }}">
+				<xf:foreach loop="$criteria" key="$criterionId" value="$criterion">
+					<xf:option value="{$criterionId}" label="{{ phrase_dynamic('mj_criterion_' . $criterionId) }}"
+						hint="{{ phrase_dynamic('mj_criterion_' . $criterionId . '_explain') }}" />
+				</xf:foreach>
+			</xf:radiorow>
+
+			<xf:numberboxrow name="target" value="{$step.target}" min="1"
+				label="{{ phrase('mj_how_many') }}" explain="{{ phrase('mj_how_many_explain') }}" />
+
+			<xf:numberboxrow name="xp" value="{$step.xp}" min="0"
+				label="{{ phrase('mj_xp') }}" explain="{{ phrase('mj_xp_explain') }}" />
+
+			<xf:textboxrow name="icon" value="{$step.icon}" dir="ltr"
+				label="{{ phrase('mj_icon') }}" explain="{{ phrase('mj_icon_explain') }}" />
+
+			<xf:textboxrow name="button_text" value="{$step.button_text}" maxlength="{{ max_length($step, 'button_text') }}"
+				label="{{ phrase('mj_button_text') }}" explain="{{ phrase('mj_button_text_explain') }}" />
+
+			<xf:textboxrow name="button_url" value="{$step.button_url}" dir="ltr" maxlength="{{ max_length($step, 'button_url') }}"
+				label="{{ phrase('mj_button_link') }}" explain="{{ phrase('mj_button_link_explain') }}" />
+
+			<xf:numberboxrow name="display_order" value="{$step.display_order}" min="0"
+				label="{{ phrase('display_order') }}" />
+
+			<xf:checkboxrow>
+				<xf:option name="can_skip" selected="$step.can_skip" label="{{ phrase('mj_members_can_skip') }}"
+					hint="{{ phrase('mj_members_can_skip_explain') }}" />
+				<xf:option name="active" selected="$step.active" label="{{ phrase('enabled') }}" />
+			</xf:checkboxrow>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="public" title="alert_mj_journey_complete" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:if is="$extra.award_title">
+	{{ phrase('mj_alert_completed_x_with_award_y', {
+		'title': '<a href="' . link('journey') . '" class="fauxBlockLink-blockLink">' . $extra.title . '</a>',
+		'award': $extra.award_title
+	}) }}
+<xf:else />
+	{{ phrase('mj_alert_completed_x', {
+		'title': '<a href="' . link('journey') . '" class="fauxBlockLink-blockLink">' . $extra.title . '</a>',
+		'xp': number($extra.xp)
+	}) }}
+</xf:if>
+]]></template>
+  <template type="public" title="mj_journey.less" version_id="1000070" version_string="1.0.0"><![CDATA[@mj-accent: #e8890c;
+@mj-done: #2e9b47;
+
+.mjSummary
+{
+	display: flex;
+	align-items: center;
+	gap: 18px;
+
+	.mjSummary-main
+	{
+		flex: 1;
+		min-width: 0;
+	}
+
+	.mjSummary-title
+	{
+		margin: 0 0 2px;
+		font-size: @xf-fontSizeLarger;
+		font-weight: @xf-fontWeightHeavy;
+	}
+
+	.mjSummary-meta
+	{
+		color: @xf-textColorMuted;
+		font-size: @xf-fontSizeSmall;
+		margin-bottom: 6px;
+	}
+
+	.mjBar
+	{
+		max-width: 400px;
+	}
+
+	&.mjSummary--small
+	{
+		gap: 12px;
+
+		.mjSummary-title
+		{
+			font-size: @xf-fontSizeNormal;
+		}
+	}
+}
+
+.mjRing
+{
+	position: relative;
+	flex: 0 0 auto;
+	width: 64px;
+	height: 64px;
+
+	svg
+	{
+		width: 100%;
+		height: 100%;
+		transform: rotate(-90deg);
+	}
+
+	circle
+	{
+		fill: none;
+		stroke-width: 3.6;
+	}
+
+	.mjRing-track
+	{
+		stroke: fade(@xf-textColorMuted, 25%);
+	}
+
+	.mjRing-value
+	{
+		stroke: @mj-accent;
+		stroke-linecap: round;
+	}
+
+	.mjRing-label
+	{
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: @xf-fontSizeNormal;
+		color: @xf-textColorMuted;
+
+		b
+		{
+			font-size: @xf-fontSizeLargest;
+			color: @xf-textColor;
+		}
+	}
+
+	&.mjRing--small
+	{
+		width: 46px;
+		height: 46px;
+
+		.mjRing-label, .mjRing-label b
+		{
+			font-size: @xf-fontSizeSmall;
+		}
+		.mjRing-label b
+		{
+			font-size: @xf-fontSizeNormal;
+		}
+	}
+}
+
+.mjBar
+{
+	position: relative;
+	height: 6px;
+	margin: 6px 0;
+	border-radius: 3px;
+	background: fade(@xf-textColorMuted, 25%);
+	overflow: hidden;
+
+	.mjBar-fill
+	{
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		border-radius: 3px;
+		background: @mj-accent;
+	}
+
+	&.mjBar--labeled
+	{
+		height: 16px;
+		max-width: 300px;
+	}
+
+	.mjBar-label
+	{
+		position: relative;
+		display: block;
+		text-align: center;
+		font-size: @xf-fontSizeSmallest;
+		line-height: 16px;
+	}
+}
+
+.mjBadge
+{
+	display: inline-block;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: @xf-fontSizeSmallest;
+	font-weight: @xf-fontWeightHeavy;
+	line-height: 1.5;
+	vertical-align: middle;
+	color: #fff;
+
+	&.mjBadge--done { background: @mj-done; }
+	&.mjBadge--next { background: fade(@mj-accent, 25%); color: @mj-accent; border: 1px solid fade(@mj-accent, 60%); }
+	&.mjBadge--skipped { background: fade(@xf-textColorMuted, 40%); }
+}
+
+.mjSteps
+{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mjStep
+{
+	display: flex;
+	gap: 16px;
+
+	&.mjStep--next
+	{
+		background: @xf-contentHighlightBg;
+	}
+
+	.mjStep-icon
+	{
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: 1px solid @xf-borderColor;
+		color: @xf-textColorMuted;
+		font-size: 14px;
+	}
+
+	&.mjStep--done .mjStep-icon
+	{
+		border: 2px solid @mj-done;
+		color: @mj-done;
+	}
+
+	&.mjStep--next .mjStep-icon
+	{
+		border: 2px solid @mj-accent;
+		color: @mj-accent;
+	}
+
+	&.mjStep--skipped
+	{
+		opacity: .65;
+	}
+
+	.mjStep-main
+	{
+		flex: 1;
+		min-width: 0;
+	}
+
+	.mjStep-date
+	{
+		float: right;
+		margin-left: 10px;
+		color: @xf-textColorMuted;
+		font-size: @xf-fontSizeSmall;
+	}
+
+	.mjStep-title
+	{
+		margin: 0 0 4px;
+		font-size: @xf-fontSizeLarge;
+		font-weight: @xf-fontWeightHeavy;
+	}
+
+	.mjStep-desc
+	{
+		margin-bottom: 4px;
+	}
+
+	.mjStep-xp
+	{
+		display: inline-block;
+		margin: 4px 0;
+		padding: 0 6px;
+		border: 1px solid @xf-borderColor;
+		border-radius: 3px;
+		color: @xf-textColorMuted;
+		font-size: @xf-fontSizeSmallest;
+	}
+
+	.mjStep-actions
+	{
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 6px;
+	}
+
+	.mjStep-skip
+	{
+		font-size: @xf-fontSizeSmall;
+	}
+}
+
+.mjWidget
+{
+	.mjWidget-next
+	{
+		margin: 10px 0 6px;
+		font-size: @xf-fontSizeSmall;
+	}
+
+	.mjWidget-actions
+	{
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 8px;
+	}
+
+	.mjWidget-xp
+	{
+		color: @xf-textColorMuted;
+		font-size: @xf-fontSizeSmall;
+	}
+}
+]]></template>
+  <template type="public" title="mj_journey_dismiss" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('mj_hide_this_list') }}</xf:title>
+
+<xf:form action="{{ link('journey/dismiss') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:inforow rowtype="confirm">{{ phrase('mj_hide_list_confirm', {'title': $list.title}) }}</xf:inforow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_hide_this_list') }}" rowtype="simple" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="public" title="mj_journey_macros" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:macro id="ring" arg-done="0" arg-total="0" arg-percent="0" arg-size="">
+	<div class="mjRing {{ $size ? 'mjRing--' . $size : '' }}">
+		<svg viewBox="0 0 36 36" aria-hidden="true">
+			<circle class="mjRing-track" cx="18" cy="18" r="15.9155" />
+			<circle class="mjRing-value" cx="18" cy="18" r="15.9155" stroke-dasharray="{$percent} 100" />
+		</svg>
+		<span class="mjRing-label"><b>{$done}</b>/{$total}</span>
+	</div>
+</xf:macro>
+
+<xf:macro id="bar" arg-percent="0" arg-label="">
+	<div class="mjBar {{ $label ? 'mjBar--labeled' : '' }}">
+		<span class="mjBar-fill" style="width: {$percent}%"></span>
+		<xf:if is="$label"><span class="mjBar-label">{$label}</span></xf:if>
+	</div>
+</xf:macro>
+
+<xf:macro id="step_button" arg-step="!" arg-primary="{{ false }}">
+	<xf:if is="$step.button_text && $step.button_link">
+		<xf:if is="$step.isClickStep()">
+			<a href="{{ link('journey/go', null, {'step_id': $step.step_id, 't': csrf_token()}) }}" class="button button--small {{ $primary ? 'button--primary' : '' }}"><span class="button-text">{$step.button_text}</span></a>
+		<xf:else />
+			<a href="{$step.button_link}" class="button button--small {{ $primary ? 'button--primary' : '' }}"><span class="button-text">{$step.button_text}</span></a>
+		</xf:if>
+	</xf:if>
+</xf:macro>
+]]></template>
+  <template type="public" title="mj_journey_none" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{{ phrase('mj_your_journey') }}</xf:title>
+
+<div class="blockMessage">{{ phrase('mj_no_journey_right_now') }}</div>
+]]></template>
+  <template type="public" title="mj_journey_view" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>{$list.title}</xf:title>
+<xf:if is="$list.description">
+	<xf:description>{$list.description}</xf:description>
+</xf:if>
+<xf:css src="mj_journey.less" />
+
+<xf:if is="$journey.isComplete()">
+	<div class="blockMessage blockMessage--success blockMessage--iconic">
+		{{ phrase('mj_you_finished_this_list_with_x_xp', {'xp': number($journey.xp)}) }}
+	</div>
+<xf:elseif is="!$isOpen" />
+	<div class="blockMessage blockMessage--iconic">{{ phrase('mj_this_list_is_closed') }}</div>
+</xf:if>
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body block-row mjSummary">
+			<xf:macro id="mj_journey_macros::ring" arg-done="{$data.done}" arg-total="{$data.total}" arg-percent="{$data.percent}" />
+			<div class="mjSummary-main">
+				<h3 class="mjSummary-title">{{ phrase('mj_x_of_y_steps_completed', {'done': $data.done, 'total': $data.total}) }}</h3>
+				<div class="mjSummary-meta">
+					<ul class="listInline listInline--bullet">
+						<li>{$data.percent}%</li>
+						<xf:if is="$data.todo">
+							<li>{{ phrase('mj_x_steps_to_go', {'count': $data.todo}) }}</li>
+						</xf:if>
+						<li>{{ phrase('mj_started_x', {'date': date($journey.start_date)}) }}</li>
+					</ul>
+				</div>
+				<xf:macro id="mj_journey_macros::bar" arg-percent="{$data.percent}" />
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="block">
+	<div class="block-container">
+		<h2 class="block-tabHeader tabs hScroller" data-xf-init="h-scroller">
+			<span class="hScroller-scroll">
+				<a href="{{ link('journey') }}" class="tabs-tab {{ $filter == 'all' ? 'is-active' : '' }}">{{ phrase('mj_all_x', {'count': $data.total}) }}</a>
+				<a href="{{ link('journey', null, {'show': 'todo'}) }}" class="tabs-tab {{ $filter == 'todo' ? 'is-active' : '' }}">{{ phrase('mj_to_do_x', {'count': $data.todo}) }}</a>
+				<a href="{{ link('journey', null, {'show': 'done'}) }}" class="tabs-tab {{ $filter == 'done' ? 'is-active' : '' }}">{{ phrase('mj_done_x', {'count': $data.resolved}) }}</a>
+			</span>
+		</h2>
+
+		<xf:if is="$entries is not empty">
+			<ol class="block-body mjSteps">
+				<xf:foreach loop="$entries" value="$entry">
+					<xf:set var="$step" value="{$entry.step}" />
+					<xf:set var="$isNext" value="{{ $isOpen && $step.step_id == $data.nextId }}" />
+					<li class="block-row block-row--separated mjStep mjStep--{$entry.state} {{ $isNext ? 'mjStep--next' : '' }}">
+						<div class="mjStep-icon">
+							<xf:if is="$entry.state == 'done'">
+								<xf:fa icon="fa-check" />
+							<xf:elseif is="$entry.state == 'skipped'" />
+								<xf:fa icon="fa-forward" />
+							<xf:else />
+								<xf:fa icon="{{ $step.getIconName() }}" />
+							</xf:if>
+						</div>
+						<div class="mjStep-main">
+							<xf:if is="$entry.date">
+								<div class="mjStep-date"><xf:date time="{$entry.date}" /></div>
+							</xf:if>
+							<h3 class="mjStep-title">
+								{$step.title}
+								<xf:if is="$entry.state == 'done'">
+									<span class="mjBadge mjBadge--done">{{ phrase('mj_done') }}</span>
+								<xf:elseif is="$entry.state == 'skipped'" />
+									<span class="mjBadge mjBadge--skipped">{{ phrase('mj_skipped') }}</span>
+								<xf:elseif is="$isNext" />
+									<span class="mjBadge mjBadge--next">{{ phrase('mj_next_up') }}</span>
+								</xf:if>
+							</h3>
+							<xf:if is="$step.description">
+								<div class="mjStep-desc">{{ structured_text($step.description) }}</div>
+							</xf:if>
+							<xf:if is="$entry.goal > 1 && $entry.state == 'todo'">
+								<xf:macro id="mj_journey_macros::bar"
+									arg-percent="{$entry.percent}"
+									arg-label="{$entry.progress} / {$entry.goal}" />
+							</xf:if>
+							<xf:if is="$step.xp">
+								<div class="mjStep-xp"><xf:fa icon="fa-bolt" /> {{ phrase('mj_plus_x_xp', {'xp': $step.xp}) }}</div>
+							</xf:if>
+							<xf:if is="$isOpen && $entry.state == 'todo'">
+								<div class="mjStep-actions">
+									<xf:macro id="mj_journey_macros::step_button" arg-step="{$step}" arg-primary="{$isNext}" />
+									<xf:if is="$step.can_skip">
+										<a href="{{ link('journey/skip', null, {'step_id': $step.step_id, 't': csrf_token(), 'show': $filter}) }}" class="mjStep-skip">{{ phrase('mj_skip') }}</a>
+									</xf:if>
+								</div>
+							<xf:elseif is="$isOpen && $entry.state == 'skipped'" />
+								<div class="mjStep-actions">
+									<a href="{{ link('journey/unskip', null, {'step_id': $step.step_id, 't': csrf_token(), 'show': $filter}) }}" class="mjStep-skip">{{ phrase('mj_undo_skip') }}</a>
+								</div>
+							</xf:if>
+						</div>
+					</li>
+				</xf:foreach>
+			</ol>
+		<xf:else />
+			<div class="block-body block-row">{{ $filter == 'todo' ? phrase('mj_nothing_left_to_do') : phrase('mj_no_steps_done_yet') }}</div>
+		</xf:if>
+
+		<div class="block-footer block-footer--split">
+			<span class="block-footer-counter"><xf:fa icon="fa-bolt" /> {{ phrase('mj_xp_earned_x_of_y', {'xp': number($data.xp), 'total': number($data.xpTotal)}) }}</span>
+			<xf:if is="$isOpen">
+				<span class="block-footer-controls">
+					<a href="{{ link('journey/dismiss') }}" data-xf-click="overlay">{{ phrase('mj_hide_this_list') }}</a>
+				</span>
+			</xf:if>
+		</div>
+	</div>
+</div>
+]]></template>
+  <template type="public" title="mj_widget_journey" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:css src="mj_journey.less" />
+
+<div class="block mjWidget" {{ widget_data($widget) }}>
+	<div class="block-container">
+		<h3 class="block-minorHeader"><a href="{{ link('journey') }}">{$title}</a></h3>
+		<div class="block-body block-row">
+			<div class="mjSummary mjSummary--small">
+				<xf:macro id="mj_journey_macros::ring" arg-done="{$data.done}" arg-total="{$data.total}" arg-percent="{$data.percent}" arg-size="small" />
+				<div class="mjSummary-main">
+					<div class="mjSummary-title">{{ phrase('mj_x_of_y_steps_completed', {'done': $data.done, 'total': $data.total}) }}</div>
+					<xf:macro id="mj_journey_macros::bar" arg-percent="{$data.percent}" />
+				</div>
+			</div>
+			<xf:if is="$data.next">
+				<div class="mjWidget-next">
+					<span class="mjBadge mjBadge--next">{{ phrase('mj_next_up') }}</span>
+					<a href="{{ link('journey') }}">{$data.next.title}</a>
+				</div>
+			</xf:if>
+			<div class="mjWidget-actions">
+				<a href="{{ link('journey') }}" class="button button--small button--primary"><span class="button-text">{{ phrase('mj_continue') }}</span></a>
+				<span class="mjWidget-xp"><xf:fa icon="fa-bolt" /> {{ phrase('mj_x_xp', {'xp': number($data.xp)}) }}</span>
+			</div>
+		</div>
+	</div>
+</div>
+]]></template>
+</templates>
