@@ -63,6 +63,18 @@ file_put_contents("$addonDir/Translations/ru.php", "<?php\n// Generated from dev
 
 echo "Generated _data for $vstr\n";
 
+// hashes.json lets XenForo's file health check verify the add-on's files.
+$hashes = [];
+$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($addonDir, FilesystemIterator::SKIP_DOTS));
+foreach ($it AS $file)
+{
+	$rel = str_replace('\\', '/', substr($file->getPathname(), strlen($addonDir) + 1));
+	if ($rel === 'hashes.json' || strpos($rel, '_output/') === 0 || strpos($rel, '_releases/') === 0) continue;
+	$hashes["src/addons/MemberJourney/$rel"] = md5_file($file->getPathname());
+}
+ksort($hashes);
+file_put_contents("$addonDir/hashes.json", json_encode($hashes, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+
 if (in_array('--zip', $argv))
 {
 	$out = "$root/releases";
