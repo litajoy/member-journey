@@ -5,8 +5,11 @@
 <xf:css src="mj_journey.less" />
 
 <xf:if is="$journey.isComplete()">
-	<div class="blockMessage blockMessage--success blockMessage--iconic">
-		{{ phrase('mj_you_finished_this_list_with_x_xp', {'xp': number($journey.xp)}) }}
+	<div class="blockMessage blockMessage--success blockMessage--iconic mjCongrats">
+		<xf:if is="$list.complete_message">
+			<div class="mjCongrats-text">{{ structured_text($list.complete_message) }}</div>
+		</xf:if>
+		<div class="mjCongrats-xp"><xf:fa icon="fa-bolt" /> {{ phrase('mj_you_finished_this_list_with_x_xp', {'xp': number($journey.xp)}) }}</div>
 	</div>
 <xf:elseif is="!$isOpen" />
 	<div class="blockMessage blockMessage--iconic">{{ phrase('mj_this_list_is_closed') }}</div>
@@ -17,7 +20,7 @@
 		<div class="block-body block-row mjSummary">
 			<xf:macro id="mj_journey_macros::ring" arg-done="{$data.done}" arg-total="{$data.total}" arg-percent="{$data.percent}" />
 			<div class="mjSummary-main">
-				<h3 class="mjSummary-title">{{ phrase('mj_x_of_y_steps_completed', {'done': $data.done, 'total': $data.total}) }}</h3>
+				<h3 class="mjSummary-title">{$data.progressText}</h3>
 				<div class="mjSummary-meta">
 					<ul class="listInline listInline--bullet">
 						<li>{$data.percent}%</li>
@@ -72,7 +75,9 @@
 									<span class="mjBadge mjBadge--next">{{ phrase('mj_next_up') }}</span>
 								</xf:if>
 							</h3>
-							<xf:if is="$step.description">
+							<xf:if is="$entry.state == 'done' && $step.done_message">
+								<div class="mjStep-congrats"><xf:fa icon="fa-check-circle" /> {{ structured_text($step.done_message) }}</div>
+							<xf:elseif is="$step.description" />
 								<div class="mjStep-desc">{{ structured_text($step.description) }}</div>
 							</xf:if>
 							<xf:if is="$entry.goal > 1 && $entry.state == 'todo'">

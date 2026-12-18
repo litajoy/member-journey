@@ -268,6 +268,7 @@ class Journey extends Repository
 			'nextId' => $nextId,
 			'next' => $nextId ? $entries[$nextId]['step'] : null,
 		];
+		$data['progressText'] = $this->getProgressText($list, $done, $total);
 
 		if ($journey->xp != $xp && !$journey->isComplete())
 		{
@@ -283,6 +284,32 @@ class Journey extends Repository
 		$this->updateUserCache($user, $journey, $data);
 
 		return $data;
+	}
+
+	/**
+	 * The list's editable progress line. {done}, {total} and {ordinal} ("первая", "first"...) are replaced.
+	 */
+	public function getProgressText(JourneyList $list, $done, $total)
+	{
+		$text = trim($list->progress_text);
+		if ($text === '')
+		{
+			return \XF::phrase('mj_x_of_y_steps_completed', ['done' => $done, 'total' => $total])->render('raw');
+		}
+		if ($done < 1 && strpos($text, '{ordinal}') !== false)
+		{
+			return \XF::phrase('mj_progress_not_started', ['total' => $total])->render('raw');
+		}
+
+		$ordinal = $done <= 10
+			? \XF::phrase('mj_ordinal_' . $done)->render('raw')
+			: \XF::language()->numberFormat($done);
+
+		return strtr($text, [
+			'{done}' => $done,
+			'{total}' => $total,
+			'{ordinal}' => $ordinal,
+		]);
 	}
 
 	/**
@@ -529,8 +556,20 @@ class Journey extends Repository
 		{
 			return [
 				'lists' => [
-					'new' => ['title' => 'Ваш путь', 'description' => 'Несколько первых шагов, чтобы освоиться, познакомиться с людьми и стать своим.', 'offer_days' => 30, 'inactive_days' => 0],
-					'return' => ['title' => 'С возвращением', 'description' => 'Вы давно не заходили. Вот несколько шагов, чтобы снова влиться в общение.', 'offer_days' => 14, 'inactive_days' => 60],
+					'new' => ['title' => 'Ваш путь', 'description' => 'Несколько первых шагов, чтобы освоиться, познакомиться с людьми и стать своим.', 'offer_days' => 30, 'inactive_days' => 0,
+						'progress_text' => 'Пройдена {ordinal} ступень из {total}',
+						'complete_message' => 'Поздравляем! Вы прошли весь путь новичка и теперь вы — полноправная часть нашего сообщества. Спасибо, что вы с нами!'],
+					'return' => ['title' => 'С возвращением', 'description' => 'Вы давно не заходили. Вот несколько шагов, чтобы снова влиться в общение.', 'offer_days' => 14, 'inactive_days' => 60,
+						'progress_text' => 'Пройдена {ordinal} ступень из {total}',
+						'complete_message' => 'Поздравляем! Вы снова в строю. Мы рады, что вы вернулись!'],
+				],
+				'lapsed' => [
+					'mjNudgesTitle' => 'Продолжите с того места',
+					'mjAnniversaryTitle' => 'Годовщина регистрации',
+					'mjAnniversaryText' => 'Сегодня {years} г. с тех пор, как вы присоединились к {board}. Помните {link}?',
+					'mjEmailTitle' => 'Мы скучаем по вам на {board}',
+					'mjEmailText' => 'Мы не видели вас на {board} с {date}, а разговоры, в которых вы участвовали, продолжаются.',
+					'mjBackAwardTitle' => 'Вернулся в строй',
 				],
 				'steps' => [
 					['new', 'Добро пожаловать', 'Вы с нами. Этот шаг отмечается сам, как только вы зарегистрировались, так что никто не начинает с нуля.', 'join', 1, 10, '', '', false],
@@ -551,8 +590,20 @@ class Journey extends Repository
 
 		return [
 			'lists' => [
-				'new' => ['title' => 'Your journey', 'description' => 'A few first steps to settle in, meet people and become a familiar face around here.', 'offer_days' => 30, 'inactive_days' => 0],
-				'return' => ['title' => 'Welcome back', 'description' => 'It has been a while. Here are a few steps to get back into the conversation.', 'offer_days' => 14, 'inactive_days' => 60],
+				'new' => ['title' => 'Your journey', 'description' => 'A few first steps to settle in, meet people and become a familiar face around here.', 'offer_days' => 30, 'inactive_days' => 0,
+					'progress_text' => '{done} of {total} steps completed',
+					'complete_message' => 'Congratulations! You have finished the whole journey and you are now a real part of our community. Thank you for being here!'],
+				'return' => ['title' => 'Welcome back', 'description' => 'It has been a while. Here are a few steps to get back into the conversation.', 'offer_days' => 14, 'inactive_days' => 60,
+					'progress_text' => '{done} of {total} steps completed',
+					'complete_message' => 'Congratulations! You are back in action. We are glad to have you back!'],
+			],
+			'lapsed' => [
+				'mjNudgesTitle' => 'Pick up where you left off',
+				'mjAnniversaryTitle' => 'Joining anniversary',
+				'mjAnniversaryText' => 'You joined {board} {years} year(s) ago today. Remember {link}?',
+				'mjEmailTitle' => 'We miss you at {board}',
+				'mjEmailText' => 'We haven\'t seen you at {board} since {date}, and the conversations you were part of kept going.',
+				'mjBackAwardTitle' => 'Back in action',
 			],
 			'steps' => [
 				['new', 'Welcome aboard', 'You are in. This first step ticks itself the moment you join, so nobody starts the journey at zero.', 'join', 1, 10, '', '', false],

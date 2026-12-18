@@ -1,8 +1,12 @@
-<mail:subject>{{ phrase('mj_email_subject', {'board': $xf.options.boardTitle}) }}</mail:subject>
+<mail:subject><xf:if is="$subject">{$subject}<xf:else />{{ phrase('mj_email_subject', {'board': $xf.options.boardTitle}) }}</xf:if></mail:subject>
 
 <p>{{ phrase('mj_email_greeting', {'name': $user.username}) }}</p>
 
-<p>{{ phrase('mj_email_intro', {'board': $xf.options.boardTitle, 'date': date($since)}) }}</p>
+<xf:if is="$intro">
+	<p>{$intro|nl2br}</p>
+<xf:else />
+	<p>{{ phrase('mj_email_intro', {'board': $xf.options.boardTitle, 'date': date($since)}) }}</p>
+</xf:if>
 
 <xf:if is="$threads is not empty">
 	<p>{{ phrase('mj_email_your_threads') }}</p>

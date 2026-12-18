@@ -14,6 +14,8 @@ use XF\Mvc\Entity\Structure;
  * @property int $offer_days
  * @property int $inactive_days
  * @property int $award_id
+ * @property string $progress_text
+ * @property string $complete_message
  *
  * RELATIONS
  * @property \XF\Mvc\Entity\AbstractCollection|\MemberJourney\Entity\Step[] $Steps
@@ -47,6 +49,8 @@ class JourneyList extends Entity
 			'offer_days' => ['type' => self::UINT, 'default' => 30],
 			'inactive_days' => ['type' => self::UINT, 'default' => 60],
 			'award_id' => ['type' => self::UINT, 'default' => 0],
+			'progress_text' => ['type' => self::STR, 'maxLength' => 250, 'default' => ''],
+			'complete_message' => ['type' => self::STR, 'default' => ''],
 		];
 		$structure->relations = [
 			'Steps' => [

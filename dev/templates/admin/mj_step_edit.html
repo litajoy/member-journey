@@ -23,6 +23,9 @@
 			<xf:textarearow name="description" value="{$step.description}" autosize="true"
 				label="{{ phrase('description') }}" explain="{{ phrase('mj_step_description_explain') }}" />
 
+			<xf:textarearow name="done_message" value="{$step.done_message}" autosize="true"
+				label="{{ phrase('mj_done_message') }}" explain="{{ phrase('mj_done_message_explain') }}" />
+
 			<xf:radiorow name="criterion" value="{$step.criterion}" label="{{ phrase('mj_completes_when') }}">
 				<xf:foreach loop="$criteria" key="$criterionId" value="$criterion">
 					<xf:option value="{$criterionId}" label="{{ phrase_dynamic('mj_criterion_' . $criterionId) }}"

@@ -36,6 +36,8 @@ class Setup extends AbstractSetup
 				$table->addColumn('inactive_days', 'int')->unsigned()->setDefault(60);
 				// Member Awards award granted on completion (0 = none).
 				$table->addColumn('award_id', 'int')->unsigned()->setDefault(0);
+				$table->addColumn('progress_text', 'varchar', 250)->setDefault('');
+				$table->addColumn('complete_message', 'text');
 			});
 		}
 
@@ -47,6 +49,7 @@ class Setup extends AbstractSetup
 				$table->addColumn('list_id', 'varbinary', 25);
 				$table->addColumn('title', 'varchar', 150);
 				$table->addColumn('description', 'text');
+				$table->addColumn('done_message', 'text');
 				$table->addColumn('icon', 'varchar', 100)->setDefault('');
 				$table->addColumn('xp', 'int')->unsigned()->setDefault(0);
 				$table->addColumn('criterion', 'varbinary', 50);
@@ -115,11 +118,7 @@ class Setup extends AbstractSetup
 			return;
 		}
 
-		$languageId = intval(\XF::options()->defaultLanguageId);
-		$code = $languageId ? strval($db->fetchOne('SELECT language_code FROM xf_language WHERE language_id = ?', $languageId)) : '';
-		$russian = stripos($code, 'ru') === 0;
-
-		$content = \XF::repository('MemberJourney:Journey')->getDefaultContent($russian);
+		$content = \XF::repository('MemberJourney:Journey')->getDefaultContent($this->isRussianBoard());
 
 		foreach ($content['lists'] AS $listId => $list)
 		{
@@ -131,6 +130,8 @@ class Setup extends AbstractSetup
 				'offer_days' => $list['offer_days'],
 				'inactive_days' => $list['inactive_days'],
 				'award_id' => 0,
+				'progress_text' => $list['progress_text'],
+				'complete_message' => $list['complete_message'],
 			]);
 		}
 
@@ -143,6 +144,7 @@ class Setup extends AbstractSetup
 				'list_id' => $listId,
 				'title' => $title,
 				'description' => $description,
+				'done_message' => '',
 				'icon' => '',
 				'xp' => $xp,
 				'criterion' => $criterion,
@@ -164,6 +166,55 @@ class Setup extends AbstractSetup
 	public function installStep5()
 	{
 		$this->createMemberTable();
+	}
+
+	protected function isRussianBoard()
+	{
+		$db = $this->db();
+		$languageId = intval(\XF::options()->defaultLanguageId);
+		if (!$languageId)
+		{
+			return false;
+		}
+		$language = $db->fetchRow('SELECT language_code, title FROM xf_language WHERE language_id = ?', $languageId);
+		if (!$language)
+		{
+			return false;
+		}
+		return stripos($language['language_code'], 'ru') === 0
+			|| mb_stripos($language['title'], 'русск') !== false
+			|| stripos($language['title'], 'russian') !== false;
+	}
+
+	/**
+	 * Fills in member-facing texts that are still empty, in Russian on a Russian board.
+	 */
+	protected function seedTexts()
+	{
+		$repo = \XF::repository('MemberJourney:Journey');
+		$content = $repo->getDefaultContent($this->isRussianBoard());
+		$db = $this->db();
+
+		foreach ($content['lists'] AS $listId => $list)
+		{
+			$db->update('xf_mj_list', ['progress_text' => $list['progress_text']], 'list_id = ? AND progress_text = ?', [$listId, '']);
+			$db->update('xf_mj_list', ['complete_message' => $list['complete_message']], 'list_id = ? AND complete_message = ?', [$listId, '']);
+		}
+
+		// Read straight from the table: the options cache may predate this upgrade's new options.
+		$current = $db->fetchPairs('SELECT option_id, option_value FROM xf_option WHERE option_id IN (' . $db->quote(array_keys($content['lapsed'])) . ')');
+		$values = [];
+		foreach ($content['lapsed'] AS $optionId => $text)
+		{
+			if (array_key_exists($optionId, $current) && trim(strval($current[$optionId])) === '')
+			{
+				$values[$optionId] = $text;
+			}
+		}
+		if ($values)
+		{
+			\XF::repository('XF:Option')->updateOptions($values);
+		}
 	}
 
 	/**
@@ -219,6 +270,7 @@ class Setup extends AbstractSetup
 		$this->app->jobManager()->enqueueUnique('permissionRebuild', 'XF:PermissionRebuild', [], false);
 		$this->createWidgets();
 		$this->installTranslations();
+		$this->seedTexts();
 	}
 
 	protected function installTranslations()
@@ -249,8 +301,23 @@ class Setup extends AbstractSetup
 		$this->createMemberTable();
 	}
 
+	public function upgrade1020070Step1()
+	{
+		$sm = $this->schemaManager();
+		$sm->alterTable('xf_mj_list', function (Alter $table)
+		{
+			$table->addColumn('progress_text', 'varchar', 250)->setDefault('');
+			$table->addColumn('complete_message', 'text');
+		});
+		$sm->alterTable('xf_mj_step', function (Alter $table)
+		{
+			$table->addColumn('done_message', 'text');
+		});
+	}
+
 	public function postUpgrade($previousVersion, array &$stateChanges)
 	{
+		$this->seedTexts();
 		if ($previousVersion < 1010070)
 		{
 			$this->createWidgets();

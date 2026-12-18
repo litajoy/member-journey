@@ -1,6 +1,9 @@
-<xf:title>{{ phrase('mj_lapsed_members') }}: {{ phrase('mj_list_settings') }}</xf:title>
+<xf:title>{$title}</xf:title>
 
-<xf:form action="{{ link('member-journey/lapsed-settings') }}" ajax="true" class="block">
+<xf:form action="{{ link('member-journey/lapsed-settings', null, {'tool': $tool}) }}" ajax="true" class="block">
+	<xf:if is="$tool">
+		<div class="blockMessage blockMessage--small">{{ phrase_dynamic('mj_lapsed_text_placeholders_' . $tool) }}</div>
+	</xf:if>
 	<div class="block-container">
 		<div class="block-body">
 			<xf:foreach loop="$options" value="$option">

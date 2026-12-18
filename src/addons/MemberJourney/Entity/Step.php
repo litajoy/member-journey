@@ -11,6 +11,7 @@ use XF\Mvc\Entity\Structure;
  * @property string $list_id
  * @property string $title
  * @property string $description
+ * @property string $done_message
  * @property string $icon
  * @property int $xp
  * @property string $criterion
@@ -106,6 +107,7 @@ class Step extends Entity
 			'list_id' => ['type' => self::STR, 'maxLength' => 25, 'required' => true],
 			'title' => ['type' => self::STR, 'maxLength' => 150, 'required' => 'please_enter_valid_title'],
 			'description' => ['type' => self::STR, 'default' => ''],
+			'done_message' => ['type' => self::STR, 'default' => ''],
 			'icon' => ['type' => self::STR, 'maxLength' => 100, 'default' => ''],
 			'xp' => ['type' => self::UINT, 'default' => 0],
 			'criterion' => ['type' => self::STR, 'maxLength' => 50, 'required' => true],

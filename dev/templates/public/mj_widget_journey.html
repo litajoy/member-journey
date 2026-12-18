@@ -7,7 +7,7 @@
 			<div class="mjSummary mjSummary--small">
 				<xf:macro id="mj_journey_macros::ring" arg-done="{$data.done}" arg-total="{$data.total}" arg-percent="{$data.percent}" arg-size="small" />
 				<div class="mjSummary-main">
-					<div class="mjSummary-title">{{ phrase('mj_x_of_y_steps_completed', {'done': $data.done, 'total': $data.total}) }}</div>
+					<div class="mjSummary-title">{$data.progressText}</div>
 					<xf:macro id="mj_journey_macros::bar" arg-percent="{$data.percent}" />
 				</div>
 			</div>

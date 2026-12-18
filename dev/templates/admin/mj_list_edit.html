@@ -13,6 +13,12 @@
 			<xf:textarearow name="description" value="{$list.description}" autosize="true"
 				label="{{ phrase('description') }}" />
 
+			<xf:textboxrow name="progress_text" value="{$list.progress_text}" maxlength="{{ max_length($list, 'progress_text') }}"
+				label="{{ phrase('mj_progress_text') }}" explain="{{ phrase('mj_progress_text_explain') }}" />
+
+			<xf:textarearow name="complete_message" value="{$list.complete_message}" autosize="true"
+				label="{{ phrase('mj_complete_message') }}" explain="{{ phrase('mj_complete_message_explain') }}" />
+
 			<xf:if is="$list.isReturnList()">
 				<xf:numberboxrow name="inactive_days" value="{$list.inactive_days}" min="1"
 					label="{{ phrase('mj_inactive_days') }}" units="{{ phrase('mj_days') }}"

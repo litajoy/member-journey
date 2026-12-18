@@ -1,4 +1,6 @@
-<xf:if is="$extra.first_post_id">
+<xf:if is="$extra.html">
+	{$extra.html|raw}
+<xf:elseif is="$extra.first_post_id" />
 	{{ phrase('mj_anniversary_alert_with_post', {
 		'years': $extra.years,
 		'board': $xf.options.boardTitle,

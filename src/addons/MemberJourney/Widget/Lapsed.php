@@ -24,7 +24,7 @@ class Lapsed extends AbstractWidget
 
 		return $this->renderer('mj_widget_lapsed', [
 			'nudges' => $nudges,
-			'title' => $this->getTitle() ?: \XF::phrase('mj_pick_up_where_you_left_off'),
+			'title' => $this->getTitle() ?: $repo->getNudgesTitle(),
 		]);
 	}
 

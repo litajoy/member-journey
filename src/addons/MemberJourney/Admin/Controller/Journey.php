@@ -46,6 +46,7 @@ class Journey extends AbstractController
 		return $this->view('MemberJourney:Journey\Index', 'mj_journey_index', [
 			'blocks' => $blocks,
 			'lapsedStats' => $lapsedRepo->getLapsedStats(),
+			'lapsedTools' => $this->getLapsedToolTitles(),
 		]);
 	}
 
@@ -75,6 +76,8 @@ class Journey extends AbstractController
 			'offer_days' => 'uint',
 			'inactive_days' => 'uint',
 			'award_id' => 'uint',
+			'progress_text' => 'str',
+			'complete_message' => 'str',
 		]);
 		if (!$list->isReturnList())
 		{
@@ -128,6 +131,7 @@ class Journey extends AbstractController
 			'list_id' => 'str',
 			'title' => 'str',
 			'description' => 'str',
+			'done_message' => 'str',
 			'icon' => 'str',
 			'xp' => 'uint',
 			'criterion' => 'str',
@@ -195,13 +199,37 @@ class Journey extends AbstractController
 	 * Settings for the lapsed members category. They are ordinary XenForo options, shown here so they
 	 * sit next to the other lists.
 	 */
+	/**
+	 * Option ids per lapsed members tool. Each row on the Member journey page opens its own settings.
+	 */
+	protected function getLapsedToolOptions()
+	{
+		return [
+			'nudges' => ['mjNudgesTitle', 'mjNudgesEnabled', 'mjLapsedMinPosts', 'mjLapsedDays'],
+			'anniversary' => ['mjAnniversaryTitle', 'mjAnniversaryText', 'mjAnniversaryEnabled', 'mjAnniversaryMinPosts'],
+			'email' => ['mjEmailTitle', 'mjEmailText', 'mjEmailEnabled', 'mjEmailAwayDays', 'mjEmailMaxAwayDays',
+				'mjEmailMax', 'mjEmailGapDays', 'mjEmailBatch', 'mjLapsedMinPosts'],
+			'award' => ['mjBackAwardTitle', 'mjBackAwardId', 'mjLapsedMinPosts', 'mjLapsedDays'],
+		];
+	}
+
+	/**
+	 * Settings for the lapsed members category. They are ordinary XenForo options, shown here so they
+	 * sit next to the other lists.
+	 */
 	public function actionLapsedSettings()
 	{
-		$optionIds = [
-			'mjLapsedMinPosts', 'mjLapsedDays', 'mjNudgesEnabled', 'mjBackAwardId',
-			'mjAnniversaryEnabled', 'mjAnniversaryMinPosts',
-			'mjEmailEnabled', 'mjEmailAwayDays', 'mjEmailMaxAwayDays', 'mjEmailMax', 'mjEmailGapDays', 'mjEmailBatch',
-		];
+		$tools = $this->getLapsedToolOptions();
+		$tool = $this->filter('tool', 'str');
+		if (isset($tools[$tool]))
+		{
+			$optionIds = $tools[$tool];
+		}
+		else
+		{
+			$tool = '';
+			$optionIds = array_values(array_unique(array_merge(...array_values($tools))));
+		}
 
 		$options = $this->em()->findByIds('XF:Option', $optionIds);
 
@@ -237,7 +265,51 @@ class Journey extends AbstractController
 
 		return $this->view('MemberJourney:Journey\LapsedSettings', 'mj_lapsed_settings', [
 			'options' => $ordered,
+			'tool' => $tool,
+			'title' => $tool ? $this->getLapsedToolTitles()[$tool] : \XF::phrase('mj_lapsed_members'),
 		]);
+	}
+
+	protected function getLapsedToolTitles()
+	{
+		$options = $this->options();
+		$pick = function ($value, $phrase)
+		{
+			$value = trim(strval($value));
+			return $value !== '' ? $value : \XF::phrase($phrase);
+		};
+		return [
+			'nudges' => $pick($options->mjNudgesTitle, 'mj_lapsed_nudges'),
+			'anniversary' => $pick($options->mjAnniversaryTitle, 'mj_lapsed_anniversaries'),
+			'email' => $pick($options->mjEmailTitle, 'mj_lapsed_email'),
+			'award' => $pick($options->mjBackAwardTitle, 'mj_lapsed_back_award'),
+		];
+	}
+
+	/**
+	 * Writes this add-on's Russian phrases into the installed Russian language(s) again.
+	 */
+	public function actionTranslations()
+	{
+		$this->assertPostOnly();
+
+		$written = \MemberJourney\Translations\Installer::install();
+		$languages = $this->finder('XF:Language')->fetch();
+		$matched = [];
+		foreach ($languages AS $language)
+		{
+			if (stripos($language->language_code, 'ru') === 0
+				|| mb_stripos($language->title, 'русск') !== false
+				|| stripos($language->title, 'russian') !== false)
+			{
+				$matched[] = $language->title . ' (' . $language->language_code . ')';
+			}
+		}
+
+		return $this->message(\XF::phrase('mj_translations_result', [
+			'count' => $written,
+			'languages' => $matched ? implode(', ', $matched) : '-',
+		]));
 	}
 
 	// ################################ MEMBERS ################################

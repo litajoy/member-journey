@@ -71,22 +71,22 @@
 			<xf:datalist>
 				<xf:datarow>
 					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-bell" /></span></xf:cell>
-					<xf:main label="{{ phrase('mj_lapsed_nudges') }}" explain="{{ phrase('mj_lapsed_nudges_explain') }}"
+					<xf:main href="{{ link('member-journey/lapsed-settings', null, {'tool': 'nudges'}) }}" label="{$lapsedTools.nudges}" explain="{{ phrase('mj_lapsed_nudges_explain') }}"
 						hint="{{ $xf.options.mjNudgesEnabled ? phrase('enabled') : phrase('disabled') }}" />
 				</xf:datarow>
 				<xf:datarow>
 					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-birthday-cake" /></span></xf:cell>
-					<xf:main label="{{ phrase('mj_lapsed_anniversaries') }}" explain="{{ phrase('mj_lapsed_anniversaries_explain') }}"
+					<xf:main href="{{ link('member-journey/lapsed-settings', null, {'tool': 'anniversary'}) }}" label="{$lapsedTools.anniversary}" explain="{{ phrase('mj_lapsed_anniversaries_explain') }}"
 						hint="{{ $xf.options.mjAnniversaryEnabled ? phrase('enabled') : phrase('disabled') }}" />
 				</xf:datarow>
 				<xf:datarow>
 					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-envelope" /></span></xf:cell>
-					<xf:main label="{{ phrase('mj_lapsed_email') }}" explain="{{ phrase('mj_lapsed_email_explain') }}"
+					<xf:main href="{{ link('member-journey/lapsed-settings', null, {'tool': 'email'}) }}" label="{$lapsedTools.email}" explain="{{ phrase('mj_lapsed_email_explain') }}"
 						hint="{{ $xf.options.mjEmailEnabled ? phrase('enabled') : phrase('disabled') }}" />
 				</xf:datarow>
 				<xf:datarow>
 					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-award" /></span></xf:cell>
-					<xf:main label="{{ phrase('mj_lapsed_back_award') }}" explain="{{ phrase('mj_lapsed_back_award_explain') }}"
+					<xf:main href="{{ link('member-journey/lapsed-settings', null, {'tool': 'award'}) }}" label="{$lapsedTools.award}" explain="{{ phrase('mj_lapsed_back_award_explain') }}"
 						hint="{{ $xf.options.mjBackAwardId ? phrase('enabled') : phrase('disabled') }}" />
 				</xf:datarow>
 			</xf:datalist>
@@ -100,8 +100,19 @@
 			}) }}</span>
 			<span class="block-footer-controls">
 				<xf:button href="{{ link('member-journey/lapsed') }}" class="button--small">{{ phrase('mj_view_lapsed_members') }}</xf:button>
-				<xf:button href="{{ link('member-journey/lapsed-settings') }}" class="button--small">{{ phrase('mj_list_settings') }}</xf:button>
+				<xf:button href="{{ link('member-journey/lapsed-settings') }}" class="button--small">{{ phrase('mj_all_settings') }}</xf:button>
 			</span>
 		</div>
 	</div>
 </div>
+
+<xf:form action="{{ link('member-journey/translations') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body block-row">
+			{{ phrase('mj_translations_explain') }}
+		</div>
+		<div class="block-footer">
+			<span class="block-footer-controls"><xf:button type="submit" class="button--small">{{ phrase('mj_install_russian_phrases') }}</xf:button></span>
+		</div>
+	</div>
+</xf:form>

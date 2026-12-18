@@ -270,7 +270,7 @@ class Lapsed extends Repository
 			$granter = \XF::service('MemberAwards:UserAward\Granter', $award, $user);
 			$granter->setGrantedBy($this->repository('XF:User')->getGuestUser());
 			$granter->setSource('comeback');
-			$granter->setReason(\XF::phrase('mj_back_award_reason')->render('raw'));
+			$granter->setReason(trim(strval(\XF::options()->mjBackAwardTitle)) ?: \XF::phrase('mj_back_award_reason')->render('raw'));
 			if ($granter->validate($errors))
 			{
 				$granter->save();
@@ -352,11 +352,46 @@ class Lapsed extends Repository
 			$alertRepo->alert($user, 0, '', 'user', $user->user_id, 'mj_anniversary', [
 				'years' => $years,
 				'first_post_id' => $firstPostId,
+				'html' => $this->buildAnniversaryHtml($years, $firstPostId),
 			]);
 			$sent++;
 		}
 
 		return $sent;
+	}
+
+	/**
+	 * The admin's anniversary text with {years}, {board} and {link} (to the first post) filled in.
+	 */
+	public function buildAnniversaryHtml($years, $firstPostId)
+	{
+		$text = trim(strval(\XF::options()->mjAnniversaryText));
+		if ($text === '')
+		{
+			return '';
+		}
+
+		$html = htmlspecialchars(strtr($text, [
+			'{years}' => $years,
+			'{board}' => \XF::options()->boardTitle,
+		]), ENT_QUOTES, 'UTF-8');
+
+		if (strpos($html, '{link}') !== false)
+		{
+			$label = htmlspecialchars(\XF::phrase('mj_your_first_post')->render('raw'), ENT_QUOTES, 'UTF-8');
+			$link = $firstPostId
+				? '<a href="' . htmlspecialchars(\XF::app()->router('public')->buildLink('posts', ['post_id' => $firstPostId]), ENT_QUOTES, 'UTF-8')
+					. '" class="fauxBlockLink-blockLink">' . $label . '</a>'
+				: $label;
+			$html = str_replace('{link}', $link, $html);
+		}
+
+		return $html;
+	}
+
+	public function getNudgesTitle()
+	{
+		return trim(strval(\XF::options()->mjNudgesTitle)) ?: \XF::phrase('mj_pick_up_where_you_left_off');
 	}
 
 	// ############################ WE MISS YOU EMAIL ############################
@@ -497,7 +532,18 @@ class Lapsed extends Repository
 
 		$mail = \XF::app()->mailer()->newMail();
 		$mail->setToUser($user);
+		$options = \XF::options();
+		$replace = [
+			'{name}' => $user->username,
+			'{board}' => $options->boardTitle,
+			'{date}' => \XF::language()->date($since),
+		];
+		$subject = trim(strval($options->mjEmailTitle));
+		$intro = trim(strval($options->mjEmailText));
+
 		$mail->setTemplate('mj_we_miss_you', [
+			'subject' => $subject !== '' ? strtr($subject, $replace) : '',
+			'intro' => $intro !== '' ? strtr($intro, $replace) : '',
 			'user' => $user,
 			'threads' => $threads,
 			'newThreads' => $newThreads,
