@@ -1,0 +1,31 @@
+<xf:css src="mj_journey.less" />
+
+<div class="block mjNudges" {{ widget_data($widget) }}>
+	<div class="block-container">
+		<h3 class="block-minorHeader">{$title}</h3>
+		<ul class="block-body">
+			<xf:foreach loop="$nudges.threads" value="$item">
+				<li class="block-row">
+					<div class="contentRow">
+						<div class="contentRow-figure"><span class="mjNudges-icon"><xf:fa icon="fa-comments" /></span></div>
+						<div class="contentRow-main contentRow-main--close">
+							<a href="{{ link('threads/unread', $item.thread) }}">{{ phrase('mj_nudge_thread_has_x_new_replies', {'count': $item.new}) }}</a>
+							<div class="contentRow-minor contentRow-minor--hideLinks">{{ snippet($item.thread.title, 80, {'stripPlain': true}) }}</div>
+						</div>
+					</div>
+				</li>
+			</xf:foreach>
+			<xf:foreach loop="$nudges.forums" value="$item">
+				<li class="block-row">
+					<div class="contentRow">
+						<div class="contentRow-figure"><span class="mjNudges-icon"><xf:fa icon="fa-star" /></span></div>
+						<div class="contentRow-main contentRow-main--close">
+							<a href="{{ link('threads', $item.thread) }}">{{ snippet($item.thread.title, 80, {'stripPlain': true}) }}</a>
+							<div class="contentRow-minor">{{ phrase('mj_nudge_new_in_x', {'forum': $item.forum.title}) }}</div>
+						</div>
+					</div>
+				</li>
+			</xf:foreach>
+		</ul>
+	</div>
+</div>

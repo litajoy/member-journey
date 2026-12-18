@@ -18,6 +18,16 @@ A "Your journey" checklist for new members and a "Welcome back" list for members
 
 Default steps are created on install, in Russian if the board's default language is Russian, otherwise in English. Step texts are ordinary text you can edit in any language.
 
+## Lapsed members (v1.1.0)
+
+A third category, for members who used to post and stopped. It runs on its own: nothing to fill in. Settings are on the Member journey admin page (also under Options > Member journey: lapsed members).
+
+- **Pick up where you left off**: members who still visit but have not posted for 180 days (and have at least 5 posts) see a sidebar box on the forum home page with new replies in their old threads and new threads in the forums they used to post in.
+- **Joining anniversaries**: an alert on the day they joined, with a link to their first post.
+- **"We miss you" email**: for members who stopped visiting 90+ days ago. Only sent to members who allow emails from the forum (*Receive news and update emails*), at most 2 per absence, 30 days apart, with a one-click opt-out link. **Off by default**: switch it on in the settings.
+- **"Back in action" award** (optional, Member Awards): given when a lapsed member posts again.
+- **Admin list** of lapsed members, most posts first, in two tabs: stopped visiting, and visit but went quiet.
+
 ## How starting works
 
 Once an hour per member, on a front-end page view, the add-on records the visit. If the previous visit was longer ago than the welcome back threshold, the welcome back list starts. Otherwise, a member who joined recently and has never had the new member list gets it. Progress is re-checked whenever the member opens the journey page or sees the widget.

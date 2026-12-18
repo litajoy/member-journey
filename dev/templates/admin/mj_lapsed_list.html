@@ -1,0 +1,55 @@
+<xf:title>{{ phrase('mj_lapsed_members') }}</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('member-journey/lapsed-settings') }}">{{ phrase('mj_list_settings') }}</xf:button>
+</xf:pageaction>
+
+<div class="block">
+	<div class="block-container">
+		<h2 class="block-tabHeader tabs hScroller" data-xf-init="h-scroller">
+			<span class="hScroller-scroll">
+				<a href="{{ link('member-journey/lapsed') }}" class="tabs-tab {{ $show == 'away' ? 'is-active' : '' }}">{{ phrase('mj_lapsed_tab_away', {'count': number($stats.away)}) }}</a>
+				<a href="{{ link('member-journey/lapsed', null, {'show': 'quiet'}) }}" class="tabs-tab {{ $show == 'quiet' ? 'is-active' : '' }}">{{ phrase('mj_lapsed_tab_quiet') }}</a>
+			</span>
+		</h2>
+		<div class="block-body">
+			<xf:if is="$members is not empty">
+				<xf:datalist>
+					<xf:datarow rowtype="header">
+						<xf:cell>{{ phrase('user_name') }}</xf:cell>
+						<xf:cell>{{ phrase('messages') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_last_visit') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_last_post') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_emails') }}</xf:cell>
+					</xf:datarow>
+					<xf:foreach loop="$members" value="$member">
+						<xf:datarow>
+							<xf:cell href="{{ link('users/edit', $member.user) }}">
+								<xf:avatar user="{$member.user}" size="xxs" href="" /> {$member.user.username}
+							</xf:cell>
+							<xf:cell>{{ number($member.user.message_count) }}</xf:cell>
+							<xf:cell><xf:date time="{$member.user.last_activity}" /></xf:cell>
+							<xf:cell>
+								<xf:if is="$member.row.last_post_date"><xf:date time="{$member.row.last_post_date}" /><xf:else />&ndash;</xf:if>
+							</xf:cell>
+							<xf:cell>
+								<xf:if is="$member.row.email_opt_out">{{ phrase('mj_opted_out') }}
+								<xf:elseif is="!$member.user.Option.receive_admin_email" />{{ phrase('mj_emails_not_allowed') }}
+								<xf:elseif is="$member.row.email_date" />{{ number($member.row.email_count) }} &middot; <xf:date time="{$member.row.email_date}" />
+								<xf:else />&ndash;</xf:if>
+							</xf:cell>
+						</xf:datarow>
+					</xf:foreach>
+				</xf:datalist>
+			<xf:else />
+				<div class="block-row">{{ phrase('mj_no_lapsed_members') }}</div>
+			</xf:if>
+		</div>
+		<div class="block-footer">
+			<span class="block-footer-counter">{{ phrase('mj_lapsed_list_explain') }}</span>
+		</div>
+	</div>
+	<xf:pagenav page="{$page}" perpage="{$perPage}" total="{$total}"
+		link="member-journey/lapsed" params="{{ {'show': $show} }}"
+		wrapperclass="block-outer block-outer--after" />
+</div>

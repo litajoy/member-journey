@@ -35,7 +35,7 @@ writeXml("$dataDir/phrases.xml", $x . "</phrases>\n");
 
 // templates
 $x = $head . "<templates>\n";
-foreach (['admin', 'public'] AS $type)
+foreach (['admin', 'public', 'email'] AS $type)
 {
 	$files = glob(__DIR__ . "/templates/$type/*");
 	sort($files);

@@ -1,0 +1,10 @@
+<xf:title>{{ phrase('mj_stop_emails_title') }}</xf:title>
+
+<xf:form action="{{ link('journey/stop-emails', null, {'u': $userId, 'k': $key}) }}" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:inforow rowtype="confirm">{{ phrase('mj_stop_emails_confirm') }}</xf:inforow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_stop_emails_button') }}" rowtype="simple" />
+	</div>
+</xf:form>

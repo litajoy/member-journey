@@ -1,0 +1,12 @@
+<xf:title>{{ phrase('mj_lapsed_members') }}: {{ phrase('mj_list_settings') }}</xf:title>
+
+<xf:form action="{{ link('member-journey/lapsed-settings') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:foreach loop="$options" value="$option">
+				<xf:macro id="option_macros::option_row" arg-option="{$option}" />
+			</xf:foreach>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>

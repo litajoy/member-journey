@@ -161,20 +161,63 @@ class Setup extends AbstractSetup
 		$this->applyGlobalPermission('memberJourney', 'view', 'general', 'view');
 	}
 
+	public function installStep5()
+	{
+		$this->createMemberTable();
+	}
+
+	/**
+	 * Per-member state for the lapsed members tools.
+	 */
+	protected function createMemberTable()
+	{
+		$sm = $this->schemaManager();
+		if ($sm->tableExists('xf_mj_member'))
+		{
+			return;
+		}
+		$sm->createTable('xf_mj_member', function (Create $table)
+		{
+			$table->addColumn('user_id', 'int')->unsigned()->primaryKey();
+			$table->addColumn('last_post_date', 'int')->unsigned()->setDefault(0);
+			// Set while the member is lapsed, cleared (with the comeback award) when they post again.
+			$table->addColumn('was_lapsed', 'tinyint', 3)->unsigned()->setDefault(0);
+			$table->addColumn('nudge_cache', 'blob')->nullable();
+			$table->addColumn('nudge_date', 'int')->unsigned()->setDefault(0);
+			$table->addColumn('email_count', 'int')->unsigned()->setDefault(0);
+			$table->addColumn('email_date', 'int')->unsigned()->setDefault(0);
+			$table->addColumn('email_opt_out', 'tinyint', 3)->unsigned()->setDefault(0);
+			$table->addColumn('anniversary_year', 'smallint')->unsigned()->setDefault(0);
+			$table->addKey('was_lapsed');
+		});
+	}
+
+	protected function createWidgets()
+	{
+		foreach ([
+			['mj_journey_forum_list', 'mj_journey', 5],
+			['mj_lapsed_forum_list', 'mj_lapsed', 6],
+		] AS list($key, $definition, $order))
+		{
+			if ($this->db()->fetchOne('SELECT widget_id FROM xf_widget WHERE widget_key = ?', $key))
+			{
+				continue;
+			}
+			try
+			{
+				$this->createWidget($key, $definition, ['positions' => ['forum_list_sidebar' => $order]]);
+			}
+			catch (\Exception $e)
+			{
+				// Already there, or the admin can add it by hand.
+			}
+		}
+	}
+
 	public function postInstall(array &$stateChanges)
 	{
 		$this->app->jobManager()->enqueueUnique('permissionRebuild', 'XF:PermissionRebuild', [], false);
-
-		try
-		{
-			$this->createWidget('mj_journey_forum_list', 'mj_journey', [
-				'positions' => ['forum_list_sidebar' => 5],
-			]);
-		}
-		catch (\Exception $e)
-		{
-			// The admin can add the widget by hand.
-		}
+		$this->createWidgets();
 	}
 
 	// ################################ UPGRADE ################################
@@ -188,6 +231,19 @@ class Setup extends AbstractSetup
 			'criterion = ? AND button_url = ?', ['follow', 'members']);
 	}
 
+	public function upgrade1010070Step1()
+	{
+		$this->createMemberTable();
+	}
+
+	public function postUpgrade($previousVersion, array &$stateChanges)
+	{
+		if ($previousVersion < 1010070)
+		{
+			$this->createWidgets();
+		}
+	}
+
 	// ############################### UNINSTALL ###############################
 
 	public function uninstallStep1()
@@ -197,6 +253,7 @@ class Setup extends AbstractSetup
 		$sm->dropTable('xf_mj_step');
 		$sm->dropTable('xf_mj_user_journey');
 		$sm->dropTable('xf_mj_user_step');
+		$sm->dropTable('xf_mj_member');
 	}
 
 	public function uninstallStep2()
@@ -213,13 +270,18 @@ class Setup extends AbstractSetup
 		$db->delete('xf_permission_entry', 'permission_group_id = ?', 'memberJourney');
 		$db->delete('xf_permission_entry_content', 'permission_group_id = ?', 'memberJourney');
 		$db->delete('xf_user_alert', 'content_type = ?', 'mj_journey');
+		$db->delete('xf_user_alert', 'content_type = ? AND action = ?', ['user', 'mj_anniversary']);
+		$db->delete('xf_data_registry', 'data_key = ?', 'mjAnniversaryDay');
 
-		try
+		foreach (['mj_journey_forum_list', 'mj_lapsed_forum_list'] AS $key)
 		{
-			$this->deleteWidget('mj_journey_forum_list');
-		}
-		catch (\Exception $e)
-		{
+			try
+			{
+				$this->deleteWidget($key);
+			}
+			catch (\Exception $e)
+			{
+			}
 		}
 	}
 }

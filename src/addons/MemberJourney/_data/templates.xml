@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="mj_journey_index" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{{ phrase('mj_member_journey') }}</xf:title>
+  <template type="admin" title="mj_journey_index" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_member_journey') }}</xf:title>
 
 <xf:pageaction>
 	<div class="buttonGroup">
@@ -62,8 +62,53 @@
 		</div>
 	</xf:form>
 </xf:foreach>
+
+<div class="block" id="lapsed">
+	<div class="block-container">
+		<h2 class="block-header">
+			{{ phrase('mj_lapsed_members') }}
+			<span class="block-desc">{{ phrase('mj_lapsed_members_desc') }}</span>
+		</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-bell" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_nudges') }}" explain="{{ phrase('mj_lapsed_nudges_explain') }}"
+						hint="{{ $xf.options.mjNudgesEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-birthday-cake" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_anniversaries') }}" explain="{{ phrase('mj_lapsed_anniversaries_explain') }}"
+						hint="{{ $xf.options.mjAnniversaryEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-envelope" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_email') }}" explain="{{ phrase('mj_lapsed_email_explain') }}"
+						hint="{{ $xf.options.mjEmailEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-award" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_back_award') }}" explain="{{ phrase('mj_lapsed_back_award_explain') }}"
+						hint="{{ $xf.options.mjBackAwardId ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+			</xf:datalist>
+		</div>
+		<div class="block-footer block-footer--split">
+			<span class="block-footer-counter">{{ phrase('mj_lapsed_stats', {
+				'away': number($lapsedStats.away),
+				'quiet': number($lapsedStats.quiet),
+				'emailed': number($lapsedStats.emailed),
+				'optedOut': number($lapsedStats.optedOut)
+			}) }}</span>
+			<span class="block-footer-controls">
+				<xf:button href="{{ link('member-journey/lapsed') }}" class="button--small">{{ phrase('mj_view_lapsed_members') }}</xf:button>
+				<xf:button href="{{ link('member-journey/lapsed-settings') }}" class="button--small">{{ phrase('mj_list_settings') }}</xf:button>
+			</span>
+		</div>
+	</div>
+</div>
 ]]></template>
-  <template type="admin" title="mj_journey_start" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{{ phrase('mj_start_for_member') }}</xf:title>
+  <template type="admin" title="mj_journey_start" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_start_for_member') }}</xf:title>
 
 <xf:form action="{{ link('member-journey/start') }}" ajax="true" class="block">
 	<div class="block-container">
@@ -85,7 +130,76 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="mj_list_edit" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{{ phrase('mj_list_settings') }}: {$list.title}</xf:title>
+  <template type="admin" title="mj_lapsed_list" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_lapsed_members') }}</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('member-journey/lapsed-settings') }}">{{ phrase('mj_list_settings') }}</xf:button>
+</xf:pageaction>
+
+<div class="block">
+	<div class="block-container">
+		<h2 class="block-tabHeader tabs hScroller" data-xf-init="h-scroller">
+			<span class="hScroller-scroll">
+				<a href="{{ link('member-journey/lapsed') }}" class="tabs-tab {{ $show == 'away' ? 'is-active' : '' }}">{{ phrase('mj_lapsed_tab_away', {'count': number($stats.away)}) }}</a>
+				<a href="{{ link('member-journey/lapsed', null, {'show': 'quiet'}) }}" class="tabs-tab {{ $show == 'quiet' ? 'is-active' : '' }}">{{ phrase('mj_lapsed_tab_quiet') }}</a>
+			</span>
+		</h2>
+		<div class="block-body">
+			<xf:if is="$members is not empty">
+				<xf:datalist>
+					<xf:datarow rowtype="header">
+						<xf:cell>{{ phrase('user_name') }}</xf:cell>
+						<xf:cell>{{ phrase('messages') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_last_visit') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_last_post') }}</xf:cell>
+						<xf:cell>{{ phrase('mj_emails') }}</xf:cell>
+					</xf:datarow>
+					<xf:foreach loop="$members" value="$member">
+						<xf:datarow>
+							<xf:cell href="{{ link('users/edit', $member.user) }}">
+								<xf:avatar user="{$member.user}" size="xxs" href="" /> {$member.user.username}
+							</xf:cell>
+							<xf:cell>{{ number($member.user.message_count) }}</xf:cell>
+							<xf:cell><xf:date time="{$member.user.last_activity}" /></xf:cell>
+							<xf:cell>
+								<xf:if is="$member.row.last_post_date"><xf:date time="{$member.row.last_post_date}" /><xf:else />&ndash;</xf:if>
+							</xf:cell>
+							<xf:cell>
+								<xf:if is="$member.row.email_opt_out">{{ phrase('mj_opted_out') }}
+								<xf:elseif is="!$member.user.Option.receive_admin_email" />{{ phrase('mj_emails_not_allowed') }}
+								<xf:elseif is="$member.row.email_date" />{{ number($member.row.email_count) }} &middot; <xf:date time="{$member.row.email_date}" />
+								<xf:else />&ndash;</xf:if>
+							</xf:cell>
+						</xf:datarow>
+					</xf:foreach>
+				</xf:datalist>
+			<xf:else />
+				<div class="block-row">{{ phrase('mj_no_lapsed_members') }}</div>
+			</xf:if>
+		</div>
+		<div class="block-footer">
+			<span class="block-footer-counter">{{ phrase('mj_lapsed_list_explain') }}</span>
+		</div>
+	</div>
+	<xf:pagenav page="{$page}" perpage="{$perPage}" total="{$total}"
+		link="member-journey/lapsed" params="{{ {'show': $show} }}"
+		wrapperclass="block-outer block-outer--after" />
+</div>
+]]></template>
+  <template type="admin" title="mj_lapsed_settings" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_lapsed_members') }}: {{ phrase('mj_list_settings') }}</xf:title>
+
+<xf:form action="{{ link('member-journey/lapsed-settings') }}" ajax="true" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:foreach loop="$options" value="$option">
+				<xf:macro id="option_macros::option_row" arg-option="{$option}" />
+			</xf:foreach>
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="mj_list_edit" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_list_settings') }}: {$list.title}</xf:title>
 
 <xf:form action="{{ link('member-journey/save-list') }}" ajax="true" class="block">
 	<div class="block-container">
@@ -136,7 +250,7 @@
 	<xf:hiddenval name="list_id">{$list.list_id}</xf:hiddenval>
 </xf:form>
 ]]></template>
-  <template type="admin" title="mj_step_edit" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:if is="$step.isInsert()">
+  <template type="admin" title="mj_step_edit" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:if is="$step.isInsert()">
 	<xf:title>{{ phrase('mj_add_step') }}</xf:title>
 <xf:else />
 	<xf:title>{{ phrase('mj_edit_step') }}: {$step.title}</xf:title>
@@ -200,7 +314,7 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="public" title="alert_mj_journey_complete" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:if is="$extra.award_title">
+  <template type="public" title="alert_mj_journey_complete" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:if is="$extra.award_title">
 	{{ phrase('mj_alert_completed_x_with_award_y', {
 		'title': '<a href="' . link('journey') . '" class="fauxBlockLink-blockLink">' . $extra.title . '</a>',
 		'award': $extra.award_title
@@ -212,7 +326,17 @@
 	}) }}
 </xf:if>
 ]]></template>
-  <template type="public" title="mj_journey.less" version_id="1000270" version_string="1.0.2"><![CDATA[@mj-accent: #e8890c;
+  <template type="public" title="alert_user_mj_anniversary" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:if is="$extra.first_post_id">
+	{{ phrase('mj_anniversary_alert_with_post', {
+		'years': $extra.years,
+		'board': $xf.options.boardTitle,
+		'link': '<a href="' . link('posts', {'post_id': $extra.first_post_id}) . '" class="fauxBlockLink-blockLink">' . phrase('mj_your_first_post') . '</a>'
+	}) }}
+<xf:else />
+	{{ phrase('mj_anniversary_alert', {'years': $extra.years, 'board': $xf.options.boardTitle}) }}
+</xf:if>
+]]></template>
+  <template type="public" title="mj_journey.less" version_id="1010070" version_string="1.1.0"><![CDATA[@mj-accent: #e8890c;
 @mj-done: #2e9b47;
 
 .mjSummary
@@ -494,8 +618,23 @@
 		font-size: @xf-fontSizeSmall;
 	}
 }
+
+.mjNudges
+{
+	.mjNudges-icon
+	{
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: fade(#e8890c, 20%);
+		color: #e8890c;
+	}
+}
 ]]></template>
-  <template type="public" title="mj_journey_dismiss" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{{ phrase('mj_hide_this_list') }}</xf:title>
+  <template type="public" title="mj_journey_dismiss" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_hide_this_list') }}</xf:title>
 
 <xf:form action="{{ link('journey/dismiss') }}" ajax="true" class="block">
 	<div class="block-container">
@@ -506,7 +645,7 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="public" title="mj_journey_macros" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:macro id="ring" arg-done="0" arg-total="0" arg-percent="0" arg-size="">
+  <template type="public" title="mj_journey_macros" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:macro id="ring" arg-done="0" arg-total="0" arg-percent="0" arg-size="">
 	<div class="mjRing {{ $size ? 'mjRing--' . $size : '' }}">
 		<svg viewBox="0 0 36 36" aria-hidden="true">
 			<circle class="mjRing-track" cx="18" cy="18" r="15.9155" />
@@ -533,11 +672,11 @@
 	</xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="mj_journey_none" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{{ phrase('mj_your_journey') }}</xf:title>
+  <template type="public" title="mj_journey_none" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_your_journey') }}</xf:title>
 
 <div class="blockMessage">{{ phrase('mj_no_journey_right_now') }}</div>
 ]]></template>
-  <template type="public" title="mj_journey_view" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:title>{$list.title}</xf:title>
+  <template type="public" title="mj_journey_view" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{$list.title}</xf:title>
 <xf:if is="$list.description">
 	<xf:description>{$list.description}</xf:description>
 </xf:if>
@@ -653,7 +792,18 @@
 	</div>
 </div>
 ]]></template>
-  <template type="public" title="mj_widget_journey" version_id="1000270" version_string="1.0.2"><![CDATA[<xf:css src="mj_journey.less" />
+  <template type="public" title="mj_stop_emails" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>{{ phrase('mj_stop_emails_title') }}</xf:title>
+
+<xf:form action="{{ link('journey/stop-emails', null, {'u': $userId, 'k': $key}) }}" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:inforow rowtype="confirm">{{ phrase('mj_stop_emails_confirm') }}</xf:inforow>
+		</div>
+		<xf:submitrow submit="{{ phrase('mj_stop_emails_button') }}" rowtype="simple" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="public" title="mj_widget_journey" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:css src="mj_journey.less" />
 
 <div class="block mjWidget" {{ widget_data($widget) }}>
 	<div class="block-container">
@@ -679,5 +829,61 @@
 		</div>
 	</div>
 </div>
+]]></template>
+  <template type="public" title="mj_widget_lapsed" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:css src="mj_journey.less" />
+
+<div class="block mjNudges" {{ widget_data($widget) }}>
+	<div class="block-container">
+		<h3 class="block-minorHeader">{$title}</h3>
+		<ul class="block-body">
+			<xf:foreach loop="$nudges.threads" value="$item">
+				<li class="block-row">
+					<div class="contentRow">
+						<div class="contentRow-figure"><span class="mjNudges-icon"><xf:fa icon="fa-comments" /></span></div>
+						<div class="contentRow-main contentRow-main--close">
+							<a href="{{ link('threads/unread', $item.thread) }}">{{ phrase('mj_nudge_thread_has_x_new_replies', {'count': $item.new}) }}</a>
+							<div class="contentRow-minor contentRow-minor--hideLinks">{{ snippet($item.thread.title, 80, {'stripPlain': true}) }}</div>
+						</div>
+					</div>
+				</li>
+			</xf:foreach>
+			<xf:foreach loop="$nudges.forums" value="$item">
+				<li class="block-row">
+					<div class="contentRow">
+						<div class="contentRow-figure"><span class="mjNudges-icon"><xf:fa icon="fa-star" /></span></div>
+						<div class="contentRow-main contentRow-main--close">
+							<a href="{{ link('threads', $item.thread) }}">{{ snippet($item.thread.title, 80, {'stripPlain': true}) }}</a>
+							<div class="contentRow-minor">{{ phrase('mj_nudge_new_in_x', {'forum': $item.forum.title}) }}</div>
+						</div>
+					</div>
+				</li>
+			</xf:foreach>
+		</ul>
+	</div>
+</div>
+]]></template>
+  <template type="email" title="mj_we_miss_you" version_id="1010070" version_string="1.1.0"><![CDATA[<mail:subject>{{ phrase('mj_email_subject', {'board': $xf.options.boardTitle}) }}</mail:subject>
+
+<p>{{ phrase('mj_email_greeting', {'name': $user.username}) }}</p>
+
+<p>{{ phrase('mj_email_intro', {'board': $xf.options.boardTitle, 'date': date($since)}) }}</p>
+
+<xf:if is="$threads is not empty">
+	<p>{{ phrase('mj_email_your_threads') }}</p>
+	<ul>
+		<xf:foreach loop="$threads" value="$item">
+			<li><a href="{{ link('canonical:threads/unread', $item.thread) }}">{$item.thread.title}</a> &mdash; {{ phrase('mj_email_x_new_replies', {'count': number($item.new)}) }}</li>
+		</xf:foreach>
+	</ul>
+</xf:if>
+
+<xf:if is="$newThreads">
+	<p>{{ phrase('mj_email_x_new_threads', {'count': number($newThreads)}) }}</p>
+</xf:if>
+
+<p><a href="{{ link('canonical:index') }}" class="button">{{ phrase('mj_email_come_back') }}</a></p>
+
+<p class="minorText">{{ phrase('mj_email_footer', {'board': $xf.options.boardTitle}) }}
+	<a href="{$stopUrl}">{{ phrase('mj_email_stop_link') }}</a></p>
 ]]></template>
 </templates>

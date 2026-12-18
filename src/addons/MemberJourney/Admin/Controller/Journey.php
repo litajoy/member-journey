@@ -40,8 +40,12 @@ class Journey extends AbstractController
 			];
 		}
 
+		/** @var \MemberJourney\Repository\Lapsed $lapsedRepo */
+		$lapsedRepo = $this->repository('MemberJourney:Lapsed');
+
 		return $this->view('MemberJourney:Journey\Index', 'mj_journey_index', [
 			'blocks' => $blocks,
+			'lapsedStats' => $lapsedRepo->getLapsedStats(),
 		]);
 	}
 
@@ -162,6 +166,78 @@ class Journey extends AbstractController
 		/** @var \XF\ControllerPlugin\Toggle $plugin */
 		$plugin = $this->plugin('XF:Toggle');
 		return $plugin->actionToggle('MemberJourney:Step', 'active');
+	}
+
+	// ############################ LAPSED MEMBERS ############################
+
+	public function actionLapsed()
+	{
+		/** @var \MemberJourney\Repository\Lapsed $repo */
+		$repo = $this->repository('MemberJourney:Lapsed');
+
+		$show = $this->filter('show', 'str') === 'quiet' ? 'quiet' : 'away';
+		$page = $this->filterPage();
+		$perPage = 50;
+
+		$members = $repo->getLapsedMembers($show, $page, $perPage, $total);
+
+		return $this->view('MemberJourney:Journey\Lapsed', 'mj_lapsed_list', [
+			'members' => $members,
+			'show' => $show,
+			'page' => $page,
+			'perPage' => $perPage,
+			'total' => $total,
+			'stats' => $repo->getLapsedStats(),
+		]);
+	}
+
+	/**
+	 * Settings for the lapsed members category. They are ordinary XenForo options, shown here so they
+	 * sit next to the other lists.
+	 */
+	public function actionLapsedSettings()
+	{
+		$optionIds = [
+			'mjLapsedMinPosts', 'mjLapsedDays', 'mjNudgesEnabled', 'mjBackAwardId',
+			'mjAnniversaryEnabled', 'mjAnniversaryMinPosts',
+			'mjEmailEnabled', 'mjEmailAwayDays', 'mjEmailMaxAwayDays', 'mjEmailMax', 'mjEmailGapDays', 'mjEmailBatch',
+		];
+
+		$options = $this->em()->findByIds('XF:Option', $optionIds);
+
+		if ($this->isPost())
+		{
+			$input = $this->filter('options', 'array');
+			$values = [];
+			foreach ($options AS $id => $option)
+			{
+				if (array_key_exists($id, $input))
+				{
+					$values[$id] = $input[$id];
+				}
+				else if ($option->data_type === 'boolean')
+				{
+					// An unticked checkbox sends nothing.
+					$values[$id] = 0;
+				}
+			}
+			$this->repository('XF:Option')->updateOptions($values);
+
+			return $this->redirect($this->buildLink('member-journey') . '#lapsed');
+		}
+
+		$ordered = [];
+		foreach ($optionIds AS $id)
+		{
+			if (isset($options[$id]))
+			{
+				$ordered[] = $options[$id];
+			}
+		}
+
+		return $this->view('MemberJourney:Journey\LapsedSettings', 'mj_lapsed_settings', [
+			'options' => $ordered,
+		]);
 	}
 
 	// ################################ MEMBERS ################################

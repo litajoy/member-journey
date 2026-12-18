@@ -60,3 +60,48 @@
 		</div>
 	</xf:form>
 </xf:foreach>
+
+<div class="block" id="lapsed">
+	<div class="block-container">
+		<h2 class="block-header">
+			{{ phrase('mj_lapsed_members') }}
+			<span class="block-desc">{{ phrase('mj_lapsed_members_desc') }}</span>
+		</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-bell" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_nudges') }}" explain="{{ phrase('mj_lapsed_nudges_explain') }}"
+						hint="{{ $xf.options.mjNudgesEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-birthday-cake" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_anniversaries') }}" explain="{{ phrase('mj_lapsed_anniversaries_explain') }}"
+						hint="{{ $xf.options.mjAnniversaryEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-envelope" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_email') }}" explain="{{ phrase('mj_lapsed_email_explain') }}"
+						hint="{{ $xf.options.mjEmailEnabled ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+				<xf:datarow>
+					<xf:cell class="dataList-cell--min dataList-cell--alt"><span style="display: inline-block; width: 24px; text-align: center;"><xf:fa icon="fa-award" /></span></xf:cell>
+					<xf:main label="{{ phrase('mj_lapsed_back_award') }}" explain="{{ phrase('mj_lapsed_back_award_explain') }}"
+						hint="{{ $xf.options.mjBackAwardId ? phrase('enabled') : phrase('disabled') }}" />
+				</xf:datarow>
+			</xf:datalist>
+		</div>
+		<div class="block-footer block-footer--split">
+			<span class="block-footer-counter">{{ phrase('mj_lapsed_stats', {
+				'away': number($lapsedStats.away),
+				'quiet': number($lapsedStats.quiet),
+				'emailed': number($lapsedStats.emailed),
+				'optedOut': number($lapsedStats.optedOut)
+			}) }}</span>
+			<span class="block-footer-controls">
+				<xf:button href="{{ link('member-journey/lapsed') }}" class="button--small">{{ phrase('mj_view_lapsed_members') }}</xf:button>
+				<xf:button href="{{ link('member-journey/lapsed-settings') }}" class="button--small">{{ phrase('mj_list_settings') }}</xf:button>
+			</span>
+		</div>
+	</div>
+</div>

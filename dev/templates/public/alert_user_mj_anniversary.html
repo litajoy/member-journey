@@ -1,0 +1,9 @@
+<xf:if is="$extra.first_post_id">
+	{{ phrase('mj_anniversary_alert_with_post', {
+		'years': $extra.years,
+		'board': $xf.options.boardTitle,
+		'link': '<a href="' . link('posts', {'post_id': $extra.first_post_id}) . '" class="fauxBlockLink-blockLink">' . phrase('mj_your_first_post') . '</a>'
+	}) }}
+<xf:else />
+	{{ phrase('mj_anniversary_alert', {'years': $extra.years, 'board': $xf.options.boardTitle}) }}
+</xf:if>

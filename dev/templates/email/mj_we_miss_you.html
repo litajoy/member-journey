@@ -1,0 +1,23 @@
+<mail:subject>{{ phrase('mj_email_subject', {'board': $xf.options.boardTitle}) }}</mail:subject>
+
+<p>{{ phrase('mj_email_greeting', {'name': $user.username}) }}</p>
+
+<p>{{ phrase('mj_email_intro', {'board': $xf.options.boardTitle, 'date': date($since)}) }}</p>
+
+<xf:if is="$threads is not empty">
+	<p>{{ phrase('mj_email_your_threads') }}</p>
+	<ul>
+		<xf:foreach loop="$threads" value="$item">
+			<li><a href="{{ link('canonical:threads/unread', $item.thread) }}">{$item.thread.title}</a> &mdash; {{ phrase('mj_email_x_new_replies', {'count': number($item.new)}) }}</li>
+		</xf:foreach>
+	</ul>
+</xf:if>
+
+<xf:if is="$newThreads">
+	<p>{{ phrase('mj_email_x_new_threads', {'count': number($newThreads)}) }}</p>
+</xf:if>
+
+<p><a href="{{ link('canonical:index') }}" class="button">{{ phrase('mj_email_come_back') }}</a></p>
+
+<p class="minorText">{{ phrase('mj_email_footer', {'board': $xf.options.boardTitle}) }}
+	<a href="{$stopUrl}">{{ phrase('mj_email_stop_link') }}</a></p>

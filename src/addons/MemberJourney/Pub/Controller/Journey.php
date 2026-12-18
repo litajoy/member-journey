@@ -9,6 +9,12 @@ class Journey extends AbstractController
 {
 	protected function preDispatchController($action, ParameterBag $params)
 	{
+		if (strtolower($action) === 'stopemails')
+		{
+			// Reached from an email link, usually while logged out.
+			return;
+		}
+
 		$this->assertRegistrationRequired();
 
 		if (!\XF::visitor()->hasPermission('memberJourney', 'view'))
@@ -123,6 +129,38 @@ class Journey extends AbstractController
 		return $this->view('MemberJourney:Journey\Dismiss', 'mj_journey_dismiss', [
 			'journey' => $journey,
 			'list' => $journey->List,
+		]);
+	}
+
+	/**
+	 * One-click opt-out from the "we miss you" emails. The link carries a key made from the member id,
+	 * their email address and the board's secret salt.
+	 */
+	public function actionStopEmails()
+	{
+		$userId = $this->filter('u', 'uint');
+		$key = $this->filter('k', 'str');
+
+		/** @var \XF\Entity\User $user */
+		$user = $userId ? $this->em()->find('XF:User', $userId) : null;
+
+		/** @var \MemberJourney\Repository\Lapsed $repo */
+		$repo = $this->repository('MemberJourney:Lapsed');
+
+		if (!$user || !$user->email || !hash_equals($repo->getStopEmailsKey($user->user_id, $user->email), $key))
+		{
+			return $this->error(\XF::phrase('mj_stop_emails_link_invalid'));
+		}
+
+		if ($this->isPost())
+		{
+			$repo->updateMemberRow($user->user_id, ['email_opt_out' => 1]);
+			return $this->message(\XF::phrase('mj_stop_emails_done'));
+		}
+
+		return $this->view('MemberJourney:Journey\StopEmails', 'mj_stop_emails', [
+			'userId' => $user->user_id,
+			'key' => $key,
 		]);
 	}
 

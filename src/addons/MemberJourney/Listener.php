@@ -56,6 +56,10 @@ class Listener
 			/** @var \MemberJourney\Repository\Journey $repo */
 			$repo = \XF::repository('MemberJourney:Journey');
 			$repo->checkVisit($visitor, $previous);
+
+			/** @var \MemberJourney\Repository\Lapsed $lapsedRepo */
+			$lapsedRepo = \XF::repository('MemberJourney:Lapsed');
+			$lapsedRepo->checkVisit($visitor);
 		}
 		catch (\Exception $e)
 		{

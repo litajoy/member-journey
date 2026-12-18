@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="mjLapsedMinPosts" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>5</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="memberJourney" display_order="10"/>
+  </option>
+  <option option_id="mjLapsedDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>180</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="memberJourney" display_order="20"/>
+  </option>
+  <option option_id="mjNudgesEnabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="memberJourney" display_order="30"/>
+  </option>
+  <option option_id="mjBackAwardId" edit_format="callback" data_type="unsigned_integer" advanced="0">
+    <default_value>0</default_value>
+    <edit_format_params>MemberJourney\Option\Award::renderSelect</edit_format_params>
+    <relation group_id="memberJourney" display_order="40"/>
+  </option>
+  <option option_id="mjAnniversaryEnabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="memberJourney" display_order="50"/>
+  </option>
+  <option option_id="mjAnniversaryMinPosts" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>1</default_value>
+    <edit_format_params>min=0</edit_format_params>
+    <relation group_id="memberJourney" display_order="60"/>
+  </option>
+  <option option_id="mjEmailEnabled" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="memberJourney" display_order="70"/>
+  </option>
+  <option option_id="mjEmailAwayDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>90</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="memberJourney" display_order="80"/>
+  </option>
+  <option option_id="mjEmailMaxAwayDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>1095</default_value>
+    <edit_format_params>min=0</edit_format_params>
+    <relation group_id="memberJourney" display_order="90"/>
+  </option>
+  <option option_id="mjEmailMax" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>2</default_value>
+    <edit_format_params>min=1
+max=10</edit_format_params>
+    <relation group_id="memberJourney" display_order="100"/>
+  </option>
+  <option option_id="mjEmailGapDays" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>30</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="memberJourney" display_order="110"/>
+  </option>
+  <option option_id="mjEmailBatch" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>20</default_value>
+    <edit_format_params>min=1
+max=500</edit_format_params>
+    <relation group_id="memberJourney" display_order="120"/>
+  </option>
+</options>
