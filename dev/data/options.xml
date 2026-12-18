@@ -67,7 +67,7 @@ max=500</edit_format_params>
     <default_value></default_value>
     <relation group_id="memberJourney" display_order="45"/>
   </option>
-  <option option_id="mjAnniversaryText" edit_format="textarea" data_type="string" advanced="0">
+  <option option_id="mjAnniversaryText" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
     <edit_format_params>rows=3</edit_format_params>
     <relation group_id="memberJourney" display_order="46"/>
@@ -76,7 +76,7 @@ max=500</edit_format_params>
     <default_value></default_value>
     <relation group_id="memberJourney" display_order="65"/>
   </option>
-  <option option_id="mjEmailText" edit_format="textarea" data_type="string" advanced="0">
+  <option option_id="mjEmailText" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
     <edit_format_params>rows=3</edit_format_params>
     <relation group_id="memberJourney" display_order="66"/>
