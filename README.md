@@ -43,11 +43,11 @@ Once an hour per member, on a front-end page view, the add-on records the visit.
 
 1. Admin CP > Add-ons > **Install/upgrade from archive** and upload `MemberJourney-x.y.z.zip`.
 2. Review the steps under Users > User customization > Member journey.
-3. For Russian: Appearance > Languages > **Import language**, choose `languages/ru-RU-member-journey.xml`, choose **Overwrite language: Русский**, import.
+3. Russian text is installed automatically into every Russian language on install and upgrade. Do **not** import a language XML.
 
 ## Development
 
 - PHP source: `src/addons/MemberJourney/`
-- Templates in `dev/templates/{admin,public}/`, phrases in `dev/phrases.php` (Russian in `dev/phrases_ru.php`, the build fails if one is missing), other data in `dev/data/`.
-- `php dev/build.php --zip` regenerates `_data/*.xml`, `languages/ru-RU-member-journey.xml` and `releases/MemberJourney-<version>.zip`.
+- Templates in `dev/templates/{admin,public}/`, phrases in `dev/phrases.php` (Russian in `dev/phrases_ru.php`, copied into `Translations/ru.php` by the build, which fails if one is missing), other data in `dev/data/`.
+- `php dev/build.php --zip` regenerates `_data/*.xml`, `Translations/ru.php` and `releases/MemberJourney-<version>.zip`.
 - For a new version, bump `version_id`/`version_string` in `addon.json` and add `upgradeXXXXXXXStepN()` methods to `Setup.php` if the schema changes.

@@ -53,17 +53,13 @@ foreach (glob(__DIR__ . '/data/*.xml') AS $f)
 	writeXml("$dataDir/" . basename($f), file_get_contents($f));
 }
 
-// Russian language pack (import via Appearance > Languages > Import, overwriting the Russian language)
+// Russian phrases ship inside the add-on and are written into installed Russian languages by
+// Translations\Installer on install/upgrade (never import a partial language XML with "Overwrite").
 $ru = require __DIR__ . '/phrases_ru.php';
 if ($missing = array_diff_key($phrases, $ru)) { fwrite(STDERR, 'Missing Russian phrases: ' . implode(', ', array_keys($missing)) . "\n"); exit(1); }
 ksort($ru);
-$x = $head . '<language title="Русский" language_code="ru-RU" text_direction="LTR" export_version="2">' . "\n";
-foreach ($ru AS $title => $text)
-{
-	$x .= '  <phrase title="' . attr($title) . '" addon_id="MemberJourney" version_id="' . $vid . '" version_string="' . attr($vstr) . '">' . cdata($text) . "</phrase>\n";
-}
-if (!is_dir("$root/languages")) mkdir("$root/languages", 0777, true);
-writeXml("$root/languages/ru-RU-member-journey.xml", $x . "</language>\n");
+if (!is_dir("$addonDir/Translations")) mkdir("$addonDir/Translations", 0777, true);
+file_put_contents("$addonDir/Translations/ru.php", "<?php\n// Generated from dev/phrases_ru.php by dev/build.php\nreturn " . var_export($ru, true) . ";\n");
 
 echo "Generated _data for $vstr\n";
 

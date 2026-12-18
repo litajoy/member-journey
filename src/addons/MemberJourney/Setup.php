@@ -218,6 +218,19 @@ class Setup extends AbstractSetup
 	{
 		$this->app->jobManager()->enqueueUnique('permissionRebuild', 'XF:PermissionRebuild', [], false);
 		$this->createWidgets();
+		$this->installTranslations();
+	}
+
+	protected function installTranslations()
+	{
+		try
+		{
+			\MemberJourney\Translations\Installer::install();
+		}
+		catch (\Exception $e)
+		{
+			\XF::logException($e, false, 'Member Journey translations: ');
+		}
 	}
 
 	// ################################ UPGRADE ################################
@@ -242,6 +255,7 @@ class Setup extends AbstractSetup
 		{
 			$this->createWidgets();
 		}
+		$this->installTranslations();
 	}
 
 	// ############################### UNINSTALL ###############################
@@ -272,6 +286,7 @@ class Setup extends AbstractSetup
 		$db->delete('xf_user_alert', 'content_type = ?', 'mj_journey');
 		$db->delete('xf_user_alert', 'content_type = ? AND action = ?', ['user', 'mj_anniversary']);
 		$db->delete('xf_data_registry', 'data_key = ?', 'mjAnniversaryDay');
+		$db->delete('xf_phrase', 'addon_id = ? AND language_id > 0', 'MemberJourney');
 
 		foreach (['mj_journey_forum_list', 'mj_lapsed_forum_list'] AS $key)
 		{
